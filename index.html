@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Monster Among</title>
-<link rel="icon" type="image/png" href="favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#000000;--surface:#16161F;--card:#1E1E2C;
@@ -36,6 +35,9 @@
   /* ── Escala de z-index ── */
   --z-header:0;--z-content:1;--z-loader:999;--z-overlay:900;--z-modal:1000;
   --z-modal-high:1100;--z-crop:1200;--z-devlog:9999;
+
+  /* ── Fonte de títulos e textos grandes ── */
+  --font-titulo:'Jacquard 24','VT323',monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 html,body{height:100%;overflow:hidden;}
@@ -45,7 +47,7 @@ body::before{content:'';position:fixed;inset:0;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
   pointer-events:none;z-index:0;}
 .wrap{position:relative;z-index:var(--z-content);width:100%;max-width:var(--container-max);
-  height:100%;display:flex;flex-direction:column;overflow:hidden;padding:0 16px;padding-top:var(--header-h,60px);}
+  height:100%;display:flex;flex-direction:column;overflow:hidden;padding:0 16px;}
 .logo{font-family:'VT323',monospace;font-size:2.4rem;
   letter-spacing:2px;text-align:center;padding:10px 0 2px;}
 .logo span{color:var(--accent);}
@@ -161,11 +163,6 @@ input::placeholder{color:var(--muted);}
   background:var(--surface);}
 .player-chip.offline{opacity:.4;filter:grayscale(1);}
 .vote-row.offline{opacity:.4;filter:grayscale(1);}
-/* imagem é o background — cobre o chip inteiro, sem distorção, pixelado */
-.chip-bg{position:absolute;inset:0;width:100%;height:100%;
-  object-fit:fill;
-  image-rendering:pixelated;image-rendering:-moz-crisp-edges;
-  pointer-events:none;z-index:0;}
 .player-chip img.avatar{flex-shrink:0;position:relative;z-index:var(--z-content);}
 .chip-info{flex:1;display:flex;flex-direction:column;justify-content:space-between;
   min-width:0;position:relative;z-index:1;
@@ -308,14 +305,6 @@ input::placeholder{color:var(--muted);}
   animation:slideIn .25s ease;
   position:relative;overflow:hidden;
 }
-/* Imagem de fundo bem visível — sem overlay escuro */
-.res-impostor-card .res-rank-bg,
-.res-player-tile .res-rank-bg{
-  position:absolute;left:0;top:0;height:100%;width:auto;
-  pointer-events:none;z-index:0;
-  image-rendering:pixelated;image-rendering:-moz-crisp-edges;
-  opacity:.85;
-}
 .res-impostor-avatar{width:var(--avatar-xl);height:var(--avatar-xl);object-fit:cover;image-rendering:pixelated;
   border:3px solid var(--red);position:relative;z-index:var(--z-content);}
 .res-impostor-name{font-family:'VT323',monospace;font-size:1.3rem;
@@ -421,6 +410,9 @@ input::placeholder{color:var(--muted);}
 .offline-spinner{display:inline-block;width:10px;height:10px;
   border:2px solid rgba(255,152,0,.3);border-top-color:#FF9800;
   border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0;}
+
+/* ── Nome do rank (Zumbi, Vampiro…) em Jacquard 24 ── */
+.rank-titulo,.chip-rank span.rank-titulo{font-family:var(--font-titulo)!important;font-size:1.4em;text-transform:none;letter-spacing:.5px;}
 
 /* ── Garantia VT323 em pontuação ── */
 .placar-pts,.placar-rank,.score-pill,.pts-badge,.chip-rank span{
@@ -742,7 +734,469 @@ input::placeholder{color:var(--muted);}
 .badges-progress-fill{height:100%;width:0;background:var(--accent);transition:width .3s;}
 .badges-hint{font-size:.8rem;color:var(--sub);letter-spacing:.3px;}
 .badge-item.not-earned{cursor:default;}
+
+/* ══ Tela de perfil: imagem de fundo (bgperfil) + hotspots ══ */
+#s-setup.active{position:fixed;inset:0;z-index:5;background:#000;align-items:center;justify-content:center;overflow:hidden;gap:0;}
+#cena-perfil{--arn:.5625;position:relative;flex:none;container-type:inline-size;aspect-ratio:var(--arn);
+  width:min(100vw,calc(100vh*var(--arn)));width:min(100vw,calc(100dvh*var(--arn)));}
+#cena-perfil #bgperfil{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;}
+#cena-perfil .hs{position:absolute;margin:0;padding:0;box-sizing:border-box;}
+#cena-perfil button.hs{background:transparent;border:0;outline:0;cursor:pointer;color:transparent;
+  -webkit-tap-highlight-color:transparent;transition:background .1s;}
+#cena-perfil button.hs:hover{background:rgba(255,255,255,.08);}
+#cena-perfil button.hs:active{background:rgba(255,255,255,.22);}
+#cena-perfil button.hs:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+/* cor do texto digitado: ajuste aqui conforme a sua arte */
+#cena-perfil{--perfil-texto:#ffffff;--perfil-placeholder:rgba(255,255,255,.45);}
+#cena-perfil input.hs{background:transparent;border:0;padding:0 2%;color:var(--perfil-texto);
+  font-family:'VT323',monospace;caret-color:var(--accent);}
+#cena-perfil input.hs:focus{outline:2px solid var(--accent);outline-offset:-2px;}
+#cena-perfil input.hs::placeholder{color:var(--perfil-placeholder);}
+/* posições (em %, geradas no editor) */
+#hs-sair{left:73.12%;top:34.99%;width:7.38%;height:4.12%}
+#hs-salvar{left:64.27%;top:34.99%;width:7.38%;height:4.12%}
+#hs-conquistas{left:18%;top:68.75%;width:64.26%;height:7.03%}
+#hs-entrar{left:72.34%;top:87.55%;width:8.24%;height:4.01%}
+#inp-displayname{left:19.97%;top:35.38%;width:41.99%;height:3.39%}
+#inp-codigo{left:19.97%;top:87.66%;width:49.44%;height:3.77%}
+#setup-avatar{left:19.97%;top:24.8%;width:13.76%;height:7.74%;object-fit:cover;image-rendering:pixelated;cursor:pointer;border:0}
+#hs-editarfoto{display:none!important}
+#hs-editarfoto img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+#cena-perfil #hs-editarfoto:hover,#cena-perfil #hs-editarfoto:active{background:transparent}
+#hs-editarfoto:hover img{filter:brightness(1.2)}
+#hs-editarfoto:active img{transform:translate(1px,1px)}
+/* nome e email (posições provisórias: ajuste no editor) */
+#setup-nome-display{display:none!important}
+#setup-email-display{display:none!important}
+#cena-perfil .hs-txt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-family:'VT323',monospace;line-height:var(--h,20px);color:var(--perfil-texto);pointer-events:none;}
+#cena-perfil .hs-sub{color:var(--perfil-placeholder);}
+/* conquistas: badge exibido + contador dentro da área clicável */
+#cena-perfil #hs-conquistas{display:flex;align-items:center;gap:3%;padding:0 3%;text-align:left;color:var(--perfil-texto);font-family:'VT323',monospace;}
+#hs-conquistas .cq-emoji{font-size:calc(var(--h,40px)*.45);line-height:1;flex:none;}
+#hs-conquistas .cq-info{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.05;}
+#hs-conquistas .cq-nome{font-size:calc(var(--h,40px)*.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#hs-conquistas .cq-desc{font-size:calc(var(--h,40px)*.2);color:var(--perfil-placeholder);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;}
+#hs-conquistas .cq-count{font-size:calc(var(--h,40px)*.32);color:var(--accent);flex:none;}
+/* rank: textos + barra de progresso (a barra fica POR BAIXO da arte) */
+#rankatual{left:28.7%;top:49.19%;width:42.92%;height:5.06%;font-size:calc(var(--h,30px)*1)}
+#cena-perfil #rankatual{font-family:var(--font-titulo)}
+#pontostotais{left:29.43%;top:54.66%;width:41.6%;height:2.42%;font-size:calc(var(--h,16px)*.8)}
+#barraprogresso{left:27.16%;top:58.27%;width:45.63%;height:1.84%}
+#pontosparaproximaclasse{left:27.98%;top:61.23%;width:44.51%;height:1.93%;font-size:calc(var(--h,12px)*.85)}
+#cena-perfil .hs-c{text-align:center}
+#cena-perfil{isolation:isolate}
+#cena-perfil #bgperfil{position:relative;z-index:1}
+#cena-perfil #setup-avatar{z-index:1}
+#cena-perfil #buttonoverlay{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#cena-perfil .hs{z-index:2}
+#cena-perfil #barraprogresso{z-index:0;overflow:hidden;pointer-events:none}
+#barraprogresso i{display:block;height:100%;width:0;background:var(--accent);transition:width .5s ease}
+/* mensagens (erro / salvo) e botão de voltar para a sala */
+#perfil-toast{position:fixed;left:0;right:0;bottom:14px;margin:0 auto;width:max-content;max-width:90vw;padding:8px 14px;
+  font-family:'VT323',monospace;font-size:1.2rem;background:#000;border:2px solid var(--border-c);display:none;z-index:6;}
+#perfil-toast.show{display:block;}
+#perfil-toast.ok{color:var(--green);border-color:var(--green);}
+#perfil-toast.err{color:var(--red);border-color:var(--red);}
+
+/* ══ Tela de conquistas: img/bg_conquistas.png + img/btn_conquista.png ══ */
+#badges-modal{background:#000;padding:0;justify-content:center;align-items:center;}
+#cena-conq{--arn:.5625;--conq-texto:#fff;position:relative;flex:none;isolation:isolate;aspect-ratio:var(--arn);
+  width:min(100vw,calc(100vh*var(--arn)));width:min(100vw,calc(100dvh*var(--arn)));}
+#cena-conq #bgconq{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;}
+#cena-conq #bgconq{position:relative;z-index:0;}
+#cena-conq #overlayconq{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;user-select:none;-webkit-user-drag:none;}
+#achievementdiv{z-index:1;position:absolute;left:16.65%;top:20.95%;width:66.93%;height:72.34%;box-sizing:border-box;
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;
+  padding:calc(var(--ch,600px)*.0285) 1.36% calc(var(--ch,600px)*.0285) .97%;}
+#achievementdiv::-webkit-scrollbar{display:none;}
+.achv-lista{display:flex;flex-direction:column;gap:calc(var(--ch,600px)*.012);}
+.achv{flex:none;display:flex;align-items:center;gap:3%;width:100%;height:calc(var(--ch,600px)*.0562);
+  box-sizing:border-box;margin:0;padding:0 5%;border:0;border-radius:0;
+  background:transparent url(img/btn_conquista.png) center/100% 100% no-repeat;
+  color:var(--conq-texto);font-family:'VT323',monospace;text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;text-shadow:0 1px 2px rgba(0,0,0,.8);}
+.achv:hover{filter:brightness(1.15);}
+.achv:active{transform:translate(1px,1px);}
+.achv.not-earned,.achv.not-earned:hover{filter:grayscale(1) brightness(.8);opacity:.55;cursor:default;transform:none;}
+.achv.selected{filter:drop-shadow(0 0 6px var(--accent)) brightness(1.1);}
+.achv-emoji{font-size:calc(var(--ch,600px)*.03);line-height:1;flex:none;}
+.achv-info{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.05;}
+.achv-nome{font-size:calc(var(--ch,600px)*.0175);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.achv-desc{font-size:calc(var(--ch,600px)*.0125);opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.achv-tag{display:none;flex:none;font-size:calc(var(--ch,600px)*.014);color:var(--accent);}
+.achv.selected .achv-tag{display:block;}
+#conq-fechar{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:3;background:#000;color:#fff;
+  border:2px solid var(--border-c);padding:2px 10px;font-family:'VT323',monospace;font-size:1.4rem;cursor:pointer;}
+
+/* ══ Tela de configurações: img/lobby_config.png ══ */
+#config-overlay{position:fixed;inset:0;z-index:var(--z-modal);background:#000;align-items:center;justify-content:center;overflow:hidden;}
+#cena-config{--arn:.5625;position:relative;flex:none;isolation:isolate;aspect-ratio:var(--arn);container-type:inline-size;
+  width:min(100vw,calc(100vh*var(--arn)));width:min(100vw,calc(100dvh*var(--arn)));font-family:'VT323',monospace;color:#fff;}
+#cena-config #bgconfig{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;}
+#cena-config .cfg-t{position:absolute;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;z-index:2;}
+#cfg-title{left:33.3%;top:19.5%;width:34.09%;height:3.14%;font-family:var(--font-titulo);font-size:calc(var(--gh,600px)*.026);line-height:calc(var(--gh,600px)*.0314);}
+#cfg-crono{left:19.84%;top:43.68%;width:40.79%;height:2.6%;text-align:left!important;font-size:calc(var(--gh,600px)*.02);line-height:calc(var(--gh,600px)*.026);}
+#cfg-crono b{font-weight:400;color:#fff;font-size:calc(var(--gh,600px)*.021);}
+#cfg-crono small{color:var(--sub);font-size:calc(var(--gh,600px)*.014);}
+#timer-value-label{left:61.99%;top:43.68%;width:16.96%;height:2.6%;text-align:right!important;color:var(--accent);font-size:calc(var(--gh,600px)*.021);line-height:calc(var(--gh,600px)*.026);}
+#cfg-polt{left:19.42%;top:26.41%;width:29.35%;height:9.24%;}
+#cfg-lun{left:51.02%;top:26.38%;width:29.53%;height:9.24%;}
+#cfg-slider{--px:max(2px,calc(var(--gh,600px)*.0035));position:absolute;left:18.59%;top:46.82%;width:62.97%;height:2.93%;z-index:2;box-sizing:border-box;
+  display:grid;grid-template-columns:repeat(10,1fr);gap:var(--px);padding:var(--px);background:#14141c;border:var(--px) solid #000;
+  box-shadow:inset 0 var(--px) 0 #07070b,0 0 0 var(--px) #4a4a6a;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;image-rendering:pixelated;}
+#cfg-slider .px{background:#3b3b4f;box-shadow:inset 0 var(--px) 0 #55556e,inset 0 calc(var(--px)*-1) 0 #26263a;}
+#cfg-slider .px.on{background:var(--red);box-shadow:inset 0 var(--px) 0 #ff9aa4,inset 0 calc(var(--px)*-1) 0 #a81f31;}
+#cfg-cats{position:absolute;left:18.47%;top:54.62%;width:62.98%;height:29.22%;z-index:2;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;}
+#cfg-cats::-webkit-scrollbar{display:none;}
+#cfg-cats-in{padding:calc(var(--gh,600px)*.0461) 0 calc(var(--gh,600px)*.02);}
+.cfg-mk{position:relative;height:calc(var(--gh,600px)*.0377);}
+.cfg-b,.cfg-cat{background:url(img/btn_marcar.png) center/100% 100% no-repeat;border:0;color:#fff;font-family:'VT323',monospace;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.8);}
+.cfg-b{position:absolute;top:0;height:100%;font-size:calc(var(--gh,600px)*.02);-webkit-tap-highlight-color:transparent;}
+.cfg-b1{left:5.37%;width:42.55%;}
+.cfg-b2{left:52.25%;width:42.65%;}
+#cat-select-list{margin-top:calc(var(--gh,600px)*.0156);display:flex;flex-direction:column;gap:calc(var(--gh,600px)*.01);}
+.cfg-cat{background-image:url(img/box_categoria.png);margin-left:5.62%;width:89.03%;height:calc(var(--gh,600px)*.0376);flex:none;color:var(--sub);
+  font-size:calc(var(--gh,600px)*.022);letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:0 3%;-webkit-tap-highlight-color:transparent;}
+.cfg-cat.sel{color:var(--accent);}
+.cfg-msg{color:var(--sub);text-align:center;font-size:calc(var(--gh,600px)*.018);padding:2% 0;}
+#cfg-fechar{position:absolute;left:13.86%;top:86.13%;width:72.41%;height:8.38%;z-index:2;margin:0;padding:0;border:0;background:transparent;color:#fff;
+  font-family:var(--font-titulo);font-size:calc(var(--gh,600px)*.04);cursor:pointer;text-shadow:0 2px 3px rgba(0,0,0,.8);-webkit-tap-highlight-color:transparent;}
+
+/* ══ Tela de lobby: img/lobby_player.png + lista + toggles de papéis ══ */
+#s-lobby.active{position:fixed;inset:0;z-index:5;background:#000;align-items:center;justify-content:center;overflow:hidden;gap:0;}
+#cena-lobby{--arn:.5625;position:relative;flex:none;isolation:isolate;aspect-ratio:var(--arn);container-type:inline-size;
+  width:min(100vw,calc(100vh*var(--arn)));width:min(100vw,calc(100dvh*var(--arn)));}
+#cena-lobby #bglobby{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;}
+#lb-lista{position:absolute;left:18.53%;top:21.51%;width:63%;height:57.46%;z-index:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;}
+#lb-lista::-webkit-scrollbar{display:none;}
+#lobby-players{display:flex;flex-direction:column;gap:calc(var(--gh,600px)*.004);width:99.5%;margin-left:.25%;padding:calc(var(--gh,600px)*.025) 0 0;}
+.gcard.lobby{cursor:default;}
+.gacts{position:absolute;left:82%;top:12%;width:15%;height:76%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4%;
+  font-size:calc(var(--cardh)*.22);line-height:1;}
+.gacts button,.gacts .chip-badge-emoji{background:none;border:0;color:#fff;font-size:inherit;cursor:pointer;padding:0;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.9);}
+#lb-top{position:absolute;left:18.53%;top:15.5%;width:63%;height:3.6%;z-index:3;display:flex;align-items:center;font-family:'VT323',monospace;}
+.lb-code{font-size:calc(var(--gh,600px)*.028);letter-spacing:3px;color:var(--accent);line-height:1;}
+#cena-lobby #btn-sair-l{left:18.68%;top:84.13%;width:13.04%;height:7.09%;}
+/* título de tela (serve para todas as telas) */
+.tela-titulo{position:absolute;margin:0;z-index:2;left:33.44%;top:19.61%;width:33.35%;height:2.97%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-family:var(--font-titulo);color:#fff;font-size:calc(var(--gh,600px)*.026);line-height:calc(var(--gh,600px)*.0297);pointer-events:none;}
+/* visão do host: img/lobby_host.png, sem toggles (ficam em Configurações) */
+#cena-lobby.host #lb-lista{left:18.62%;top:21.69%;width:62.81%;height:57.27%;}
+#cena-lobby.host .lb-tog{display:none;}
+#cena-lobby.host #btn-sair-l{left:19.18%;top:84.33%;width:18.44%;height:6.77%;}
+#cena-lobby #btn-config{left:40.86%;top:84.28%;width:18.53%;height:6.83%;}
+#cena-lobby #btn-sortear{left:62.72%;top:84.33%;width:18.25%;height:6.62%;}
+.lb-tog{position:absolute;z-index:2;user-select:none;-webkit-user-drag:none;object-fit:fill;-webkit-tap-highlight-color:transparent;}
+#lb-polt{left:33.72%;top:84.13%;width:23.05%;height:7.17%;}
+#lb-lun{left:58.25%;top:84.17%;width:22.98%;height:7.13%;}
+.lb-tog.clk{cursor:pointer;}
+#st-lobby{position:absolute;left:18.53%;top:79.3%;width:63%;height:3.4%;margin:0;padding:0;min-height:0;z-index:2;text-align:center;
+  font-family:'VT323',monospace;font-size:calc(var(--gh,600px)*.02);line-height:calc(var(--gh,600px)*.034);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+
+/* ══ Tela de gameplay: img/bg_jogo_host.png + cards + botões de imagem ══ */
+#s-questioning.active{position:fixed;inset:0;z-index:5;background:#000;align-items:center;justify-content:center;overflow:hidden;gap:0;}
+#cena-game{--arn:.5625;position:relative;flex:none;isolation:isolate;aspect-ratio:var(--arn);container-type:inline-size;
+  width:min(100vw,calc(100vh*var(--arn)));width:min(100vw,calc(100dvh*var(--arn)));}
+#cena-game #overlaygame{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;user-select:none;-webkit-user-drag:none;}
+#cena-game #bggame{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;}
+/* timer */
+#cena-game #q-timer{position:absolute;left:33.72%;top:19.56%;width:33.63%;height:3.02%;margin:0;z-index:2;
+  display:none;text-align:center;white-space:nowrap;overflow:hidden;letter-spacing:1px;
+  font-family:'VT323',monospace;font-size:calc(var(--gh,600px)*.026);line-height:calc(var(--gh,600px)*.0302);color:var(--accent);}
+#cena-game #q-timer.urgente{color:#FF4757;}
+/* lista de cards (rola) */
+#q-votacao-card{position:absolute;left:16.68%;top:21.69%;width:66.98%;height:43.46%;z-index:1;
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;}
+#q-votacao-card::-webkit-scrollbar{display:none;}
+#cena-game .vote-grid{display:flex;flex-direction:column;gap:calc(var(--gh,600px)*.004);width:94.94%;margin-left:2.43%;padding:calc(var(--gh,600px)*.0322) 0;}
+.gcard{--cardh:calc(var(--gh,600px)*.123);position:relative;flex:none;width:100%;height:var(--cardh);cursor:pointer;
+  color:#fff;font-family:'VT323',monospace;-webkit-tap-highlight-color:transparent;text-shadow:0 1px 3px rgba(0,0,0,.9);}
+.gcard-bg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;}
+.gcard:hover .gcard-bg{filter:brightness(1.12);}
+.gcard.offline{opacity:.45;filter:grayscale(1);}
+.gfoto{position:absolute;left:7.36%;top:21.87%;width:19.25%;height:54.96%;}
+.gfoto img,.gv img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;}
+.gfoto .gframe,.gv .gframe{pointer-events:none;image-rendering:auto;}
+/* nome, rank e check: posições provisórias (ajuste no editor) */
+.gnome{position:absolute;left:29%;top:14%;width:52%;height:32%;font-size:calc(var(--cardh)*.24);line-height:calc(var(--cardh)*.32);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.grank{position:absolute;left:29%;top:48%;width:52%;height:24%;font-size:calc(var(--cardh)*.17);line-height:calc(var(--cardh)*.24);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.5px;}
+.gv{position:absolute;top:57.07%;width:7.5%;height:21.54%;}
+/* botões de imagem */
+.gbtn{position:absolute;z-index:2;margin:0;padding:0;border:0;border-radius:0;cursor:pointer;background:transparent center/100% 100% no-repeat;
+  -webkit-tap-highlight-color:transparent;}
+#btn-sair-q{left:18.71%;top:84.22%;width:13.06%;height:7.09%;}
+#btn-cancelar-q{left:35.48%;top:84.12%;width:12.88%;height:6.98%;}
+#btn-revelar-q{left:68.46%;top:84.22%;width:12.97%;height:6.93%;}
+#btn-reiniciar-q{left:51.88%;top:84.07%;width:12.88%;height:7.19%;}
+/* palavra secreta: posição provisória (desenhe a caixa no editor) */
+#q-word-box{position:absolute;left:13.9%;top:66.77%;width:72.08%;height:13.65%;z-index:2;display:block;padding:0;box-sizing:border-box;
+  background:transparent;border:0;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  font-family:'VT323',monospace;color:#fff;overflow:hidden;}
+#q-word-cat{position:absolute;left:6.81%;top:11.8%;width:86.75%;height:19.12%;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:calc(var(--gh,600px)*.016);line-height:calc(var(--gh,600px)*.0261);color:var(--red);}
+#q-word-box #q-word-el{position:absolute;left:7.06%;top:31.28%;width:86.5%;height:39.71%;color:var(--red);text-align:center;font-family:var(--font-titulo);
+  font-size:calc(var(--gh,600px)*.04)!important;line-height:calc(var(--gh,600px)*.0542);letter-spacing:1px;transition:none;animation:none!important;overflow:hidden;white-space:nowrap;}
+#q-word-sub{position:absolute;left:24.81%;top:71.72%;width:49.1%;height:19.85%;text-align:center;font-size:calc(var(--gh,600px)*.014);line-height:calc(var(--gh,600px)*.0271);}
+#q-word-hint{display:none;}
+/* jogador normal (sem botões de controle): outro fundo, lista maior e campo da palavra mais abaixo */
+#cena-game.normal #q-votacao-card{left:18.34%;top:21.51%;width:63.09%;height:57.22%;}
+#cena-game.normal .vote-grid{width:99.41%;margin-left:.59%;padding:calc(var(--gh,600px)*.025) 0 0;}
+#cena-game.normal #q-word-box{left:13.9%;top:81.15%;width:72.26%;height:13.5%;}
+#cena-game.normal #q-word-box #q-word-cat{left:6.66%;top:11.56%;width:87.06%;height:15.85%;line-height:calc(var(--gh,600px)*.0214);}
+#cena-game.normal #q-word-box #q-word-el{left:6.92%;top:28.15%;width:86.53%;height:39.41%;line-height:calc(var(--gh,600px)*.0532);}
+#cena-game.normal #q-word-box #q-word-sub{left:22.17%;top:68.3%;width:53.6%;height:22%;line-height:calc(var(--gh,600px)*.0297);}
+
+/* ══ Tela de resultado: img/bg_revelar.png (posições geradas no editor) ══ */
+#s-resultado.active{position:fixed;inset:0;z-index:5;background:#000;align-items:center;justify-content:center;overflow:hidden;gap:0;}
+#cena-res{--arn:.5625;--res-texto:#fff;position:relative;flex:none;isolation:isolate;aspect-ratio:var(--arn);container-type:inline-size;
+  width:min(100vw,calc(100vh*var(--arn)));width:min(100vw,calc(100dvh*var(--arn)));}
+#cena-res #bgres{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;position:relative;z-index:0;}
+#cena-res .hs{position:absolute;z-index:1;margin:0;padding:0;box-sizing:border-box;color:var(--res-texto);}
+#res-titulo{left:33.1%;top:20.07%;width:33.41%;height:2.8%;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;
+  font-family:'VT323',monospace;font-size:calc(var(--gh,600px)*.026);line-height:1;letter-spacing:2px;text-shadow:0 1px 3px rgba(0,0,0,.9);}
+#cena-res #res-titulo{color:var(--accent);}
+#res-titulo span{flex:none;}
+#res-titulo.rola{justify-content:flex-start;}
+#res-titulo.rola .faixa{animation:letreiro var(--dur,8s) linear infinite;}
+#res-titulo.rola .faixa span{padding-right:3em;}
+.faixa{display:flex;flex:none;position:relative;top:-.15em;} /* compensa a VT323, que assenta baixo; ajuste aqui */
+@keyframes letreiro{to{transform:translateX(-50%);}}
+#btn-sair-res{left:35.98%;top:84.79%;width:27.67%;height:6.95%;}
+#cena-res #btn-nova{left:51.41%;top:84.43%;width:27.5%;height:6.7%;}
+#cena-res.host #btn-sair-res{left:21.24%;top:85%;width:26.81%;height:6.57%;}
+#cena-res.host #btn-nova{left:51.98%;top:85%;width:26.81%;height:6.57%;}
+#cena-res .gbtn:hover{background:rgba(255,255,255,.08);}
+#cena-res .gbtn:active{background:rgba(255,255,255,.22);}
+#cena-res #res-lista{left:18.5%;top:21.91%;width:62.58%;height:56.62%;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;
+  display:flex;flex-direction:column;align-items:center;gap:calc(var(--gh,600px)*.01);padding:calc(var(--gh,600px)*.055) 0 calc(var(--gh,600px)*.01);}
+#res-lista::-webkit-scrollbar{display:none;}
+.res-linha{position:relative;flex:none;width:56.92cqw;height:calc(var(--gh,600px)*.0845);font-family:'VT323',monospace;text-shadow:0 1px 3px rgba(0,0,0,.9);}
+.res-foto{position:absolute;left:0;top:0;width:26.97%;height:100%;}
+.res-foto img{position:absolute;display:block;}
+.res-foto .av{left:6.19%;top:5.15%;width:87.62%;height:89.7%;object-fit:cover;image-rendering:pixelated;}
+.res-foto .moldura{inset:0;width:100%;height:100%;pointer-events:none;}
+.res-badge{position:absolute;right:0;bottom:0;z-index:2;font-size:calc(var(--gh,600px)*.022);line-height:1;pointer-events:none;}
+.res-info{position:absolute;right:0;top:0;width:71.54%;height:100%;background:url(img/frame_result.png) center/100% 100% no-repeat;}
+.res-texto{position:absolute;left:5%;top:13.4%;width:90%;height:73.2%;display:flex;flex-direction:column;justify-content:center;overflow:hidden;}
+.res-texto div{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;line-height:1.1;}
+.res-texto .l1{font-size:calc(var(--gh,600px)*.022);}
+.res-texto .l2{font-size:calc(var(--gh,600px)*.017);color:var(--sub);}
+.res-texto .nome{min-width:0;overflow:hidden;text-overflow:ellipsis;}
+.res-linha.is-me .nome{color:var(--accent);}
+.res-texto .pts-pos,.res-texto .pts-neg,.res-texto .pts-zero{background:none;}
+.res-linha.papel-impostor .papel{color:var(--red);}
+.res-linha.papel-poltergeist .papel{color:#FF9800;}
+#cena-perfil #buttonoverlay,#cena-perfil #hs-editarfoto{display:none!important}
+#pfp-frame{left:18.82%;top:24.2%;width:16.07%;height:9.04%;object-fit:fill;image-rendering:pixelated;pointer-events:none;z-index:3!important}
+
+/* ══ Layouts novos: lobby host/player e config (coordenadas do editor) ══ */
+#lobby-title{display:none}
+#lb-top{left:33.39%;top:19.64%;width:33.11%;height:2.89%;justify-content:center}
+.lb-code{font-size:calc(var(--gh,600px)*.021);letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lb-lista,#cena-lobby.host #lb-lista{left:18.37%;top:21.6%;width:62.76%;height:57.71%}
+#cena-lobby #btn-sair-l,#cena-lobby.host #btn-sair-l{left:20.25%;top:84.71%;width:11.78%;height:6.54%}
+#cena-lobby.host #btn-sair-l{width:17.66%}
+#cena-lobby #btn-config{left:40.54%;top:84.71%;width:17.66%;height:6.54%}
+#cena-lobby #btn-sortear{left:60.98%;top:84.71%;width:17.66%;height:6.54%}
+#lb-lun{left:38.12%;top:84.45%;width:13.42%;height:7.18%}
+#lb-polt{left:61.73%;top:84.45%;width:13.42%;height:7.18%}
+#cfg-title{left:33.2%;top:19.51%;width:33.26%;height:3.05%}
+.cfg-box{position:absolute;z-index:2;margin:0;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;top:29.45%;width:28.95%;height:6.94%}
+.cfg-box:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#cfg-lun-box{left:19.25%}#cfg-polt-box{left:51.04%}
+#cfg-lun,#cfg-polt{top:29.41%;width:13.42%;height:7.18%;pointer-events:none}
+#cfg-lun{left:26.8%}#cfg-polt{left:58.86%}
+#cfg-crono{left:21.22%;top:39.66%;width:34%;height:2.83%;line-height:calc(var(--gh,600px)*.0283)}
+#timer-value-label{left:59.93%;top:39.66%;width:18%;height:2.83%;line-height:calc(var(--gh,600px)*.0283)}
+#cfg-slider{left:21.22%;top:42.87%;width:56.71%;height:2.83%;padding:0;gap:.927cqw;background:none;border:0;box-shadow:none;
+  grid-template-columns:repeat(10,1fr);grid-template-rows:96.1%;align-content:center}
+#cfg-cats{left:20.79%;top:49.4%;width:57.6%;height:26.44%}
+#cfg-cats-in{padding:calc(var(--gh,600px)*.008) 0 calc(var(--gh,600px)*.012)}
+#cfg-fechar{left:36.45%;top:84.94%;width:26.91%;height:6.57%;font-size:calc(var(--gh,600px)*.03)}
+#cfg-title{font-size:calc(var(--gh,600px)*.022);line-height:calc(var(--gh,600px)*.0305)}
+#cfg-crono{width:37.5%}
+/* pfp_frame na foto do lobby: o frame é maior que a foto (mesmas proporções do perfil) */
+.gfoto .gframe-pfp{left:-8.36%;top:-7.75%;width:116.8%;height:116.8%;image-rendering:pixelated}
+/* letreiro no topo do lobby: corre da direita para a esquerda (sentido de leitura) só quando o texto não cabe */
+#lb-top{overflow:hidden;justify-content:safe center}
+#lb-top .lb-mq{display:inline-flex;white-space:nowrap;will-change:transform}
+#lb-top .lb-mq.run{animation:lb-mq var(--mq-dur,8s) linear infinite}
+#lb-top .lb-mq.run span+span{padding-left:3em}
+@keyframes lb-mq{to{transform:translateX(var(--mq-dist,-50%))}}
+#pf-t-perfil{left:40.01%;top:19.62%;width:19.88%;height:2.78%;line-height:calc(var(--gh,600px)*.0278)}
+#pf-t-rank{left:38.52%;top:44.61%;width:23.03%;height:2.78%;line-height:calc(var(--gh,600px)*.0278)}
+#pf-t-sala{left:39.04%;top:79.93%;width:21.91%;height:2.81%;line-height:calc(var(--gh,600px)*.0281)}
+#pf-t-perfil,#pf-t-rank,#pf-t-sala{font-size:calc(var(--gh,600px)*.024)}
+/* card acompanha a proporção da arte (cardplayer_/cardhost_) */
+html.card-ar .gcard{height:auto;aspect-ratio:var(--card-ar);container-type:inline-size;--cardh:calc(100cqw / var(--card-ar))}
+/* gameplay: layout do host (gameplay_host.png) e do jogador (reveal_player.png) */
+#cena-game #q-nome,#cena-game #q-timer{left:33.39%;top:19.64%;width:33.11%;height:2.89%;line-height:calc(var(--gh,600px)*.0289)}
+#cena-game #q-nome{font-size:calc(var(--gh,600px)*.021);color:var(--accent)}
+#cena-game:has(#q-timer[style*="display: block"]) #q-nome{display:none}
+#q-votacao-card{left:18.37%;top:21.6%;width:62.76%}
+#btn-sair-q{left:20.25%;top:84.71%;width:12.48%;height:6.54%}
+#btn-cancelar-q{left:35.64%;top:84.71%;width:12.48%;height:6.54%}
+#btn-reiniciar-q{left:51.09%;top:84.71%;width:12.48%;height:6.54%}
+#btn-revelar-q{left:66.5%;top:84.71%;width:12.48%;height:6.54%}
+#cena-game.normal #q-votacao-card{left:18.37%;top:21.6%;width:62.76%;height:57.71%}
+#cena-game.normal #btn-sair-q{left:20.6%;top:84.17%;width:26.29%;height:7.27%}
+#cena-game .gbtn{z-index:3}
+/* card: coordenadas da arte (cardhost_/cardplayer_) */
+.gfoto{left:5.18%;top:16.98%;width:22.87%;height:66.04%}
+.gpfpframe{position:absolute;left:3.73%;top:12.57%;width:25.9%;height:74.76%;pointer-events:none;image-rendering:pixelated}
+.gnome{left:30.62%;top:12.57%;width:48.96%;height:42%}
+.grank{left:30.62%;top:56%;width:48.96%;height:31.3%}
+.gacts{left:80%;top:12.57%;width:6.5%;height:74.76%}
+.gcard .gk{position:absolute;left:86.99%;width:10.25%;height:37.07%;margin:0;padding:0;border:0;background:transparent;font-size:0;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
+.gcard .gk-host{top:11.08%}
+.gcard .gk-kick{top:51.69%}
+.gcard .gk:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* papéis: imagem inteira (contain), centrada na caixa "ativar", sem distorcer */
+.lb-tog{object-fit:contain!important;object-position:center}
+#cfg-lun{left:19.25%;top:29.45%;width:28.95%;height:6.94%}
+#cfg-polt{left:51.04%;top:29.45%;width:28.95%;height:6.94%}
+#lb-lun{left:34.18%;top:84.45%;width:21.17%;height:6.94%}
+#lb-polt{left:57.8%;top:84.45%;width:21.17%;height:6.94%}
+/* conquista ao lado do nome; botões host/kick com emoji */
+.gcard .gnome{display:flex;align-items:center;gap:.3em}
+.gcard .gn-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* badge de conquista: acima da foto e do frame, alinhado ao canto inferior esquerdo do frame, passando um pouco da borda */
+.gcard .chip-badge-emoji{position:absolute;left:1.8%;top:93%;transform:translate(0,-100%);z-index:5;flex:none;background:none;border:0;padding:0;margin:0;font-size:calc(var(--cardh)*.235);line-height:1;cursor:pointer;text-shadow:none}
+.gcard .gk{display:flex;align-items:center;justify-content:center;font-size:calc(var(--cardh)*.24);line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.gcard .gk:hover{filter:brightness(1.25)}
+/* papéis: caixas do exemplo (config) e mesma proporção no lobby */
+#cfg-lun-box{left:18.78%;top:29.21%;width:29.65%;height:7.44%}
+#cfg-polt-box{left:50.57%;top:29.21%;width:29.65%;height:7.44%}
+#cfg-lun{left:26.64%;top:29.21%;width:13.89%;height:7.44%}
+#cfg-polt{left:58.7%;top:29.21%;width:13.89%;height:7.44%}
+#lb-lun{left:37.89%;top:84.32%;width:13.89%;height:7.44%}
+#lb-polt{left:61.5%;top:84.32%;width:13.89%;height:7.44%}
+/* slider com LightVote_on/off */
+#cfg-slider .px,#cfg-slider .px.on{background:url(img/LightVote_off.png) center/contain no-repeat;box-shadow:none;image-rendering:pixelated}
+#cfg-slider .px.on{background-image:url(img/LightVote_on.png)}
+/* papéis maiores: imagem inteira (contain) numa área mais alta, centrada onde estava */
+#cfg-lun{left:18.78%;top:26.93%;width:29.65%;height:12%}
+#cfg-polt{left:50.57%;top:26.93%;width:29.65%;height:12%}
+#lb-lun{left:33.8%;top:82.04%;width:22%;height:12%}
+#lb-polt{left:57.4%;top:82.04%;width:22%;height:12%}
+/* categorias: boxes em CSS (fundo #2a333e, contorno #5f676f) */
+.cfg-cat{background:#2a333e;border:max(2px,calc(var(--gh,600px)*.003)) solid #5f676f;box-sizing:border-box}
+.cfg-cat:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cfg-b{background:#2a333e;border:max(2px,calc(var(--gh,600px)*.003)) solid #5f676f;box-sizing:border-box}
+.cfg-b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cfg-cat,.cfg-b{border-radius:max(3px,calc(var(--gh,600px)*.006))}
+/* títulos maiores (mais perto da altura da caixa), sem glow, letreiro quando não cabe */
+#cfg-title,#pf-t-perfil,#pf-t-rank,#pf-t-sala{font-size:calc(var(--gh,600px)*.027)}
+#lb-top .lb-code,#cena-game #q-nome{font-size:calc(var(--gh,600px)*.026)}
+#cfg-fechar{font-size:0}
+#cena-lobby *,#cena-game *,#cena-res *,#cena-config *,#cena-perfil *{text-shadow:none!important}
+#res-nome{justify-content:safe center}
+.gcard .gn-txt,.gcard .grank,.res-slot-nome,.placar-nome,.tela-titulo{text-overflow:clip}
+.mq-in{display:inline-flex;white-space:nowrap;will-change:transform}
+.mq-in.run{animation:mqx var(--mq-dur,8s) linear infinite}
+.mq-c{padding-left:3em}
+@keyframes mqx{to{transform:translateX(var(--mq-dist,-50%))}}
+
+/* ══ v7 ══ */
+/* 1+2) cabeçalhos com tamanho FIXO (não escalam com a tela); a caixa só limita a largura */
+:root{--hdr-fs:22px}
+.tela-titulo,#cfg-title,#pf-t-perfil,#pf-t-rank,#pf-t-sala,#lobby-title,#cena-game #q-nome,#cq-titulo{
+  font-size:var(--hdr-fs)!important;line-height:1!important;
+  display:flex;align-items:center;justify-content:safe center;overflow-x:clip;overflow-y:visible;}
+.tela-titulo .mq-in,#cfg-title .mq-in{flex:none}
+/* título da tela de conquistas: mesma altura do título do perfil */
+#cq-titulo{left:33.44%;top:19.62%;width:33.35%;height:2.78%;z-index:3;}
+/* 3) sem caixas de foco/contorno em lugar nenhum */
+*:focus,*:focus-visible{outline:none!important}
+*{-webkit-tap-highlight-color:transparent}
+button::-moz-focus-inner{border:0}
+/* v7.1) fotinhas de voto: mesma box e fundo das categorias, levemente arredondada */
+.gv{box-sizing:border-box;background:#2a333e;border:max(2px,calc(var(--gh,600px)*.003)) solid #5f676f;
+  border-radius:max(3px,calc(var(--gh,600px)*.006));overflow:hidden}
+.gv .gframe{display:none}
+.gv>img:not(.gframe){left:7%;top:7%;width:86%;height:86%;border-radius:max(2px,calc(var(--gh,600px)*.003))}
+/* 9) botões do questioning com destaque ao passar o mouse */
+#cena-game .gbtn:hover{background-color:rgba(255,255,255,.10)}
+#cena-game .gbtn:active{background-color:rgba(255,255,255,.22)}
+
+/* caixa de rolagem igual em todas as telas; cards sempre do mesmo tamanho */
+#lb-lista,#cena-lobby.host #lb-lista,#q-votacao-card,#cena-game.normal #q-votacao-card,#cena-res #res-lista{left:18.37%;top:21.6%;width:62.76%;height:57.71%}
+#lobby-players,#cena-game .vote-grid,#cena-game.normal .vote-grid{width:99.5%;margin-left:.25%;gap:calc(var(--gh,600px)*.004);padding:calc(var(--gh,600px)*.025) 0 0}
+#cena-game.normal #btn-sair-q{left:36.33%;top:84.8%;width:27.52%;height:6.94%}
+/* votação (bg_gameplay.png): corte da lista e campo da palavra */
+#q-votacao-card,#cena-game.normal #q-votacao-card{height:43.48%}
+#q-word-box,#cena-game.normal #q-word-box{left:18.37%;top:68.12%;width:62.76%;height:11.14%}
+#q-word-box #q-word-cat,#cena-game.normal #q-word-box #q-word-cat{left:0;top:8%;width:100%;height:20%;line-height:calc(var(--gh,600px)*.0223)}
+#q-word-box #q-word-el,#cena-game.normal #q-word-box #q-word-el{left:0;top:30%;width:100%;height:42%;line-height:calc(var(--gh,600px)*.0468)}
+#q-word-box #q-word-sub,#cena-game.normal #q-word-box #q-word-sub{left:0;top:74%;width:100%;height:20%;line-height:calc(var(--gh,600px)*.0223)}
+
+/* resultados: mesmo card de jogador (versão player) */
+#cena-res #res-lista{gap:calc(var(--gh,600px)*.004)}
+#res-lista .gcard{width:99.5%;cursor:default}
+.res-card .res-pts{flex:none;margin-left:auto;background:none}
+.res-card.is-me .gn-txt{color:var(--accent)}
+.res-card.papel-impostor .papel{color:var(--red)}
+.res-card.papel-poltergeist .papel{color:#FF9800}
+/* fundo atrás das fotos dos cards */
+.gcard .gfoto,.gcard .gv{background:#192128}
+.gfoto img:not([class*="frame"]),.gv>img:not(.gframe),#setup-avatar,#stats-modal-avatar{background:#192128!important}
+/* lobby: só o letreiro (sem "Lobby"), X menor, realce nos botões */
+#lobby-title{display:none!important}
+#lb-top{justify-content:flex-start!important}
+#lb-top .lb-mq,#lb-top .lb-code{flex:none;overflow:visible}
+.gcard .gk-kick{font-size:calc(var(--cardh)*.18)}
+#cena-lobby .gbtn{cursor:pointer}
+#cena-lobby .gbtn:hover{background:rgba(255,255,255,.12)}
+#cena-lobby .gbtn:active{background:rgba(255,255,255,.22)}
+/* título da sala (votação e lobby) no padrão dos demais: branco, sem caixa alta */
+#cena-game #q-nome,#cena-game #q-nome *,#lb-top .lb-code{color:#fff!important;text-transform:none!important;font-family:var(--font-titulo)!important}
+#lb-top .lb-code{font-size:var(--hdr-fs)!important;letter-spacing:0}
+/* overlay da cena: acima da lista, abaixo de títulos e botões */
+.ov-cena{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#cena-res .hs:not(#res-lista){z-index:3}
 </style>
+<script>
+// Pré-carrega e decodifica todas as imagens do jogo assim que a página abre
+// (as referências ficam guardadas, então não são descartadas da memória)
+window._imgCache = [
+    'lobby_config.png',
+    'bg_conquistas.png',
+    'bg_gameplay.png',
+    'bg_player_gameplay.png',
+    'lobby_player.png',
+    'lobby_host.png',
+    'pf_zombie.png',
+    'reveal_host.png',
+    'reveal_player.png',
+    'box_categoria.png',
+    'btn_conquista.png',
+    'btn_marcar.png',
+    'cardplayer_zombie.png',
+    'cardhost_zombie.png',
+    'frame_foto.png',
+    'pfp_frame.png',
+    'frame_result.png',
+    'frame_voto.png',
+    'icon_editar.png',
+    'luz_voto_off.png',
+    'luz_voto_on.png',
+    'overlay_cena.png',
+    'overlay_perfil.png',
+    'papel_lunatico_off.png',
+    'papel_lunatico_on.png',
+    'papel_poltergeist_off.png',
+    'papel_poltergeist_on.png'
+  ].map(function(n){
+    var im = new Image();
+    im.decoding = 'async';
+    im.src = 'img/' + n;
+    if (im.decode) im.decode().catch(function(){});
+    return im;
+  });
+</script>
 </head>
 <body>
 <div id="loader">carregando…</div>
@@ -783,78 +1237,40 @@ input::placeholder{color:var(--muted);}
   </div>
 </div>
 
-<!-- ══ BADGES MODAL ══ -->
-<div id="badges-modal" class="modal-overlay" onclick="fecharBadgesModal(event)">
-  <div class="badges-box modal-box" onclick="event.stopPropagation()">
-    <div class="stats-header">
-      <div class="stats-header-info">
-        <div class="stats-header-name">Badges</div>
-        <div class="stats-header-rank" id="badges-modal-counter">0 de 0 desbloqueados</div>
+<!-- ══ CONQUISTAS (achievementsbg + achievementbutton) ══ -->
+<div id="badges-modal" class="modal-overlay" onclick="cliqueConquistas(event)">
+  <div id="cena-conq">
+    <img id="bgconq" src="img/bg_conquistas.png" alt="Conquistas" draggable="false">
+    <div id="achievementdiv"><div id="setup-badge-grid" class="achv-lista"></div></div>
+    <img id="overlayconq" src="img/overlay_cena.png" alt="" draggable="false">
+    <div id="cq-titulo" class="tela-titulo">Conquistas</div>
+    <span id="badges-modal-counter" hidden></span><i id="badges-modal-progress" hidden></i>
+  </div>
+  <button id="conq-fechar" onclick="fecharBadgesModal()" aria-label="Fechar">✕</button>
+</div>
+
+<div id="config-overlay" style="display:none">
+  <div id="cena-config">
+    <img id="bgconfig" src="img/lobby_config.png" alt="" draggable="false">
+    <div id="cfg-title" class="cfg-t">Configurações</div>
+    <button type="button" id="cfg-polt-box" class="cfg-box" onclick="toggleModo('poltergeistAtivo')" aria-pressed="false" aria-label="Ativar Poltergeist"></button>
+    <img id="cfg-polt" class="lb-tog" src="img/papel_poltergeist_on.png" data-on="img/papel_poltergeist_on.png" data-off="img/papel_poltergeist_off.png" alt="Poltergeist" draggable="false">
+    <button type="button" id="cfg-lun-box" class="cfg-box" onclick="toggleModo('lunaticoAtivo')" aria-pressed="false" aria-label="Ativar Lunático"></button>
+    <img id="cfg-lun" class="lb-tog" src="img/papel_lunatico_on.png" data-on="img/papel_lunatico_on.png" data-off="img/papel_lunatico_off.png" alt="Lunático" draggable="false">
+    <div id="cfg-crono" class="cfg-t"><b>Cronômetro</b><small> · revela ao zerar</small></div>
+    <div id="timer-value-label" class="cfg-t">Desativado</div>
+    <div id="cfg-slider"></div>
+    <div id="cfg-cats"><div id="cfg-cats-in">
+      <div class="cfg-mk">
+        <button type="button" class="cfg-b cfg-b1" onclick="selecionarTodasCategorias(true)">Marcar todas</button>
+        <button type="button" class="cfg-b cfg-b2" onclick="selecionarTodasCategorias(false)">Desmarcar todas</button>
       </div>
-      <button class="stats-close" onclick="fecharBadgesModal()">✕</button>
-    </div>
-    <div class="badges-progress"><div class="badges-progress-fill" id="badges-modal-progress"></div></div>
-    <div class="stats-body">
-      <div class="badges-hint">toque em um badge conquistado para exibi-lo no chip</div>
-      <div class="badges-grid" id="setup-badge-grid"></div>
-    </div>
+      <div id="cat-select-list"></div>
+    </div></div>
+    <button type="button" id="cfg-fechar" onclick="fecharConfig()" aria-label="Fechar configurações"></button>
   </div>
 </div>
 
-<div id="config-overlay" class="config-overlay modal-overlay" style="display:none" onclick="fecharConfig(event)">
-  <div class="config-box modal-box" onclick="event.stopPropagation()">
-    <div class="config-title">⚙ Configurações da sala</div>
-    <div class="config-row">
-      <div class="config-row-info">
-        <div class="config-row-label">👻 Poltergeist</div>
-        <div class="config-row-desc">Quer ser votado como impostor · 3º time</div>
-      </div>
-      <label class="toggle-wrap">
-        <input type="checkbox" id="toggle-poltergeist" onchange="salvarConfig()">
-        <span class="toggle-slider"></span>
-      </label>
-    </div>
-    <div class="config-row">
-      <div class="config-row-info">
-        <div class="config-row-label">🌀 Lunático</div>
-        <div class="config-row-desc">Recebe uma palavra diferente da categoria</div>
-      </div>
-      <label class="toggle-wrap">
-        <input type="checkbox" id="toggle-lunatico" onchange="salvarConfig()">
-        <span class="toggle-slider"></span>
-      </label>
-    </div>
-
-    <div class="config-row" style="flex-direction:column;align-items:stretch;gap:8px;">
-      <div class="timer-label-row">
-        <div class="config-row-info">
-          <div class="config-row-label">⏱️ Cronômetro</div>
-          <div class="config-row-desc">Revela o impostor automaticamente ao zerar</div>
-        </div>
-        <div class="timer-value" id="timer-value-label">Desativado</div>
-      </div>
-      <div class="timer-slider-row" id="timer-slider-row"></div>
-    </div>
-
-    <div class="config-row" style="flex-direction:column;align-items:stretch;gap:8px;">
-      <div class="config-row-info">
-        <div class="config-row-label">📂 Categorias</div>
-        <div class="config-row-desc">Selecione quais categorias podem ser sorteadas</div>
-      </div>
-      <div class="cat-select-actions">
-        <button type="button" onclick="selecionarTodasCategorias(true)">Marcar todas</button>
-        <button type="button" onclick="selecionarTodasCategorias(false)">Desmarcar todas</button>
-      </div>
-      <div class="cat-select-list" id="cat-select-list">
-        <div style="color:var(--sub);font-size:.8rem;text-align:center;padding:8px">carregando categorias…</div>
-      </div>
-    </div>
-
-    <button class="btn btn-secondary" onclick="fecharConfig()">Fechar</button>
-  </div>
-</div>
-
-<img src="header.png" alt="Impostor" id="site-header" style="position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:var(--container-max);display:block;z-index:var(--z-header);pointer-events:none;">
 <div class="wrap">
   <!-- ══ AUTH ══ -->
   <div id="s-auth" class="screen">
@@ -898,44 +1314,58 @@ input::placeholder{color:var(--muted);}
     <div class="words-info" id="words-status"></div>
   </div>
 
-  <!-- ══ SETUP (nome + sala, após login) ══ -->
-  <div id="s-setup" class="screen" style="gap:8px;overflow-y:auto;">
+  <!-- ══ PERFIL / SETUP (imagem de fundo + hotspots) ══ -->
+  <div id="s-setup" class="screen">
+    <div id="cena-perfil">
+      <img id="bgperfil" src="img/pf_zombie.png" alt="Perfil" draggable="false">
+      <div id="pf-t-perfil" class="tela-titulo">Perfil</div>
+      <div id="pf-t-rank" class="tela-titulo">Seu rank</div>
+      <div id="pf-t-sala" class="tela-titulo">Sala</div>
+      <img id="buttonoverlay" src="img/overlay_perfil.png" alt="" draggable="false">
+      <button id="hs-sair" class="hs" onclick="logout()" aria-label="Sair"></button>
+      <input id="inp-displayname" class="hs" type="text" placeholder="Como te chamam?" maxlength="20" autocomplete="off">
+      <button id="hs-salvar" class="hs" onclick="salvarNome()" aria-label="Salvar nome"></button>
+      <img id="setup-avatar" class="hs" src="" alt="Foto de perfil" onclick="$('inp-avatar').click()">
+      <img id="pfp-frame" class="hs" src="img/pfp_frame.png" alt="" draggable="false">
+      <button id="hs-editarfoto" class="hs" onclick="$('inp-avatar').click()" aria-label="Trocar foto"><img src="img/icon_editar.png" alt=""></button>
+      <div id="setup-nome-display" class="hs hs-txt">—</div>
+      <div id="setup-email-display" class="hs hs-txt hs-sub">—</div>
+      <div id="barraprogresso" class="hs"><i></i></div>
+      <div id="rankatual" class="hs hs-txt hs-c">—</div>
+      <div id="pontostotais" class="hs hs-txt hs-c">—</div>
+      <div id="pontosparaproximaclasse" class="hs hs-txt hs-c">—</div>
+      <button id="hs-conquistas" class="hs" onclick="abrirBadgesModal()" aria-label="Conquistas">
+        <span class="cq-emoji" id="setup-badge-current">🏅</span>
+        <span class="cq-info"><span class="cq-nome" id="setup-badge-current-name">Nenhum badge</span><span class="cq-desc" id="setup-badge-current-desc"></span></span>
+        <span class="cq-count" id="setup-badge-count">0/0</span>
+      </button>
+      <input id="inp-codigo" class="hs" type="text" placeholder="Código da sala" maxlength="8" autocomplete="off" style="text-transform:uppercase">
+      <button id="hs-entrar" class="hs" onclick="entrarOuCriar()" aria-label="Entrar na sala"></button>
+    </div>
+    <div id="perfil-toast"></div>
+    <!-- Elementos antigos mantidos ocultos: o resto do código ainda lê/escreve neles -->
+    <div id="setup-legacy" style="display:none" aria-hidden="true">
     <!-- Perfil + nome de exibição unificados -->
     <div class="card">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
         <div class="avatar-upload-wrap" style="width:var(--avatar-lg);margin:0;position:relative;flex-shrink:0">
-          <img id="setup-avatar" class="avatar avatar-lg-alt" src="" alt="avatar" onclick="$('inp-avatar').click()" style="cursor:pointer;border-width:3px;">
           <button class="avatar-edit-btn" onclick="$('inp-avatar').click()">✏️</button>
         </div>
         <div class="profile-info" style="flex:1;min-width:0">
-          <div class="profile-name" id="setup-nome-display">—</div>
-          <div class="profile-email" id="setup-email-display">—</div>
           <div style="font-size:.8rem;color:var(--sub);margin-top:2px" id="avatar-status"></div>
         </div>
         <button class="link-btn" onclick="logout()" style="font-size:.85rem;flex-shrink:0">sair</button>
       </div>
       <input id="inp-avatar" type="file" accept="image/*" onchange="uploadAvatar(this)">
       <div class="row">
-        <input id="inp-displayname" type="text" placeholder="Como te chamam?" maxlength="20" autocomplete="off">
         <button class="btn btn-secondary" style="width:auto;padding:10px 14px;font-size:1rem" onclick="salvarNome()">Salvar</button>
       </div>
       <div class="status" id="st-nome" style="margin-top:2px;min-height:14px"></div>
     </div>
     <!-- Rank card -->
     <div id="setup-rank-card"></div>
-    <!-- Badge exibido -->
-    <div class="setup-badge-section" id="setup-badge-section" style="display:none">
-      <button class="btn btn-secondary badge-open-btn" onclick="abrirBadgesModal()">
-        <div style="display:flex;align-items:center;gap:10px;flex:1;">
-          <span class="badge-open-emoji" id="setup-badge-current">🏅</span>
-          <div style="flex:1;min-width:0;">
-            <div class="badge-open-name" id="setup-badge-current-name" style="font-size:0.95rem;line-height:1.2;">Nenhum badge</div>
-            <div class="badge-open-desc" id="setup-badge-current-desc" style="font-size:0.75rem;color:var(--sub);line-height:1.2;"></div>
-          </div>
-        </div>
-        <span class="badge-open-count" id="setup-badge-count">0/0</span>
-      </button>
-    </div>
+    <!-- Badge exibido: agora dentro do hotspot de conquistas -->
+    <div id="setup-badge-section" style="display:none"></div>
     <!-- Sala -->
     <div class="card">
       <div class="card-label" style="margin-bottom:6px">Sala</div>
@@ -943,97 +1373,66 @@ input::placeholder{color:var(--muted);}
         Digite um <strong style="color:var(--text)">código existente</strong> ou deixe <strong style="color:var(--text)">vazio</strong> para criar.
       </div>
       <div class="row">
-        <input id="inp-codigo" type="text" placeholder="Código da sala (opcional)" maxlength="8" autocomplete="off" style="text-transform:uppercase">
         <button class="btn btn-primary" style="width:auto;padding:10px 18px;" onclick="entrarOuCriar()">→</button>
       </div>
     </div>
     <div class="status err" id="st-setup"></div>
-    <button class="btn btn-secondary" id="btn-rejoin" onclick="rejoinSala()" style="display:none">↩ VOLTAR PARA <span id="rejoin-code"></span></button>
     <div class="words-info" id="words-status2"></div>
+  
+    </div>
   </div>
 
   <!-- ══ LOBBY ══ -->
   <div id="s-lobby" class="screen">
-    <div class="screen-scroll">
-      <!-- Lista de jogadores -->
-      <div class="card" style="display:flex;flex-direction:column;">
-        <div class="card-label"><span class="dot"></span>Jogadores <span class="conn-dot online"></span></div>
-        <div class="player-list" id="lobby-players" style="padding-right:2px;"></div>
-      </div>
-      <!-- Código + botão compartilhar -->
-      <div class="sala-badge" style="margin:0;flex-direction:column;align-items:flex-start;gap:6px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;width:100%">
-          <span class="sala-code" id="lobby-code">—</span>
-          <button class="sala-copy" id="btn-copiar" onclick="compartilharCodigo()">📤 compartilhar</button>
-        </div>
-        <div id="lobby-modos-ativos" class="modos-ativos" style="display:none"></div>
-      </div>
-      <div class="status err" id="st-lobby" style="min-height:0;padding:0"></div>
-    </div>
-    <div class="screen-footer">
-      <div class="btn-pair-row">
-        <button class="btn btn-ghost" onclick="sairDaSala()">Sair da sala</button>
-        <button class="btn btn-secondary" id="btn-config" onclick="abrirConfig()" style="display:none;padding:12px 14px;width:auto">⚙</button>
-        <button class="btn btn-primary" id="btn-sortear" onclick="sortear()" style="display:none">🎲 SORTEAR</button>
-      </div>
+    <div id="cena-lobby">
+      <img id="bglobby" src="img/lobby_player.png" alt="" draggable="false">
+      <img class="ov-cena" src="img/overlay_cena.png" alt="" draggable="false">
+      <!-- provisório: código da sala (definir posição final) -->
+      <!-- provisório: código da sala (definir posição final) -->
+      <div id="lb-top"><span class="lb-code" id="lobby-code">—</span></div>
+      <div id="lobby-title" class="tela-titulo">Lobby</div>
+      <button id="btn-config" class="gbtn" onclick="abrirConfig()" style="display:none" aria-label="Configurações"></button>
+      <button id="btn-sortear" class="gbtn" onclick="sortear()" style="display:none" aria-label="Sortear"></button>
+      <div id="lb-lista"><div id="lobby-players"></div></div>
+      <div class="status err" id="st-lobby"></div>
+      <button id="btn-sair-l" class="gbtn" onclick="sairDaSala()" aria-label="Sair da sala"></button>
+      <img id="lb-polt" class="lb-tog" src="img/papel_poltergeist_on.png" data-on="img/papel_poltergeist_on.png" data-off="img/papel_poltergeist_off.png" alt="Poltergeist" draggable="false" onclick="toggleModo('poltergeistAtivo')">
+      <img id="lb-lun" class="lb-tog" src="img/papel_lunatico_on.png" data-on="img/papel_lunatico_on.png" data-off="img/papel_lunatico_off.png" alt="Lunático" draggable="false" onclick="toggleModo('lunaticoAtivo')">
     </div>
   </div>
 
   <!-- ══ QUESTIONING ══ -->
   <div id="s-questioning" class="screen">
-    <!-- Votação: cresce e rola quando necessário -->
-    <div class="screen-scroll inner-scroll">
+    <div id="cena-game">
+      <img id="bggame" src="img/bg_gameplay.png" alt="" draggable="false">
+      <img id="overlaygame" src="img/overlay_cena.png" alt="" draggable="false">
       <div id="q-timer" class="q-timer" style="display:none"></div>
-      <div class="card" id="q-votacao-card" style="display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto;">
-        <div class="card-label" style="flex-shrink:0;">🗳️ Votação</div>
-        <div class="vote-grid" id="q-vote-grid" style="padding-right:2px;"></div>
-        <div style="font-size:.95rem;color:var(--sub);margin-top:8px;text-align:center;flex-shrink:0;" id="q-vote-status"></div>
+      <div id="q-nome" class="tela-titulo"></div>
+      <div id="q-votacao-card"><div class="vote-grid" id="q-vote-grid"></div></div>
+      <button id="btn-cancelar-q" class="gbtn" onclick="cancelarJogo()" style="display:none" aria-label="Cancelar"></button>
+      <button id="btn-revelar-q" class="gbtn" onclick="revelarImpostor()" style="display:none" aria-label="Revelar"></button>
+      <button id="btn-sair-q" class="gbtn" onclick="sairDaSala()" aria-label="Sair da sala"></button>
+      <button id="btn-reiniciar-q" class="gbtn" onclick="reiniciarJogo()" style="display:none" aria-label="Reiniciar"></button>
+      <div id="q-word-box">
+        <span id="q-word-cat">—</span>
+        <span id="q-word-el" class="word-hidden">● ● ●</span>
+        <span id="q-word-sub" style="display:none"></span>
+        <span id="q-word-hint">toque aqui para revelar</span>
       </div>
     </div>
-    <!-- Word box + botões: sempre fixos no fundo -->
-    <div class="screen-footer">
-      <div class="card word-box" id="q-word-box" onclick="toggleWordQ()">
-        <div class="cat-pill" id="q-word-cat">—</div>
-        <div id="q-word-el" class="word-hidden">● ● ●</div>
-        <div id="q-word-sub" style="display:none;font-family:'VT323',monospace;font-size:1rem;letter-spacing:2px;margin-top:4px;text-transform:uppercase"></div>
-        <div class="word-hint" id="q-word-hint">toque aqui para revelar</div>
-      </div>
-      <div class="btn-pair-row">
-        <button class="btn btn-ghost" onclick="sairDaSala()">Sair da sala</button>
-        <button class="btn btn-secondary" id="btn-cancelar-q" onclick="cancelarJogo()" style="display:none">✖ CANCELAR</button>
-      </div>
-      <div class="btn-pair-row">
-        <button class="btn btn-secondary" id="btn-reiniciar-q" onclick="reiniciarJogo()" style="display:none">🔁 REINICIAR</button>
-        <button class="btn btn-danger" id="btn-revelar-q" onclick="revelarImpostor()" style="display:none">🔍 REVELAR</button>
-      </div>
-    </div>
+    <span id="q-vote-status" hidden></span>
   </div>
 
-  <!-- ══ RESULTADO ══ -->
+  <!-- ══ RESULTADO (imagem de fundo + hotspots) ══ -->
   <div id="s-resultado" class="screen">
-    <div class="screen-scroll">
-      <div class="card">
-        <div class="card-label" id="res-titulo">🔍 Resultado da rodada</div>
-        <div id="res-list" style="display:flex;flex-direction:column;gap:9px;margin-top:6px"></div>
-      </div>
-      <div class="card" style="display:flex;flex-direction:column;">
-        <div class="tabs" style="margin-bottom:10px;">
-          <button class="tab active" onclick="switchTab('hist')">📜 Histórico</button>
-          <button class="tab" onclick="switchTab('placar')">🏆 Placar</button>
-        </div>
-        <div class="tab-content active" id="tab-hist" style="padding-right:2px;">
-          <div id="hist-list" style="display:flex;flex-direction:column;gap:8px"></div>
-        </div>
-        <div class="tab-content" id="tab-placar" style="padding-right:2px;">
-          <div id="placar-list"></div>
-        </div>
-      </div>
-    </div>
-    <div class="screen-footer">
-      <div class="btn-pair-row">
-        <button class="btn btn-ghost" onclick="sairDaSala()">Sair da sala</button>
-        <button class="btn btn-primary" id="btn-nova" onclick="novaRodada()" style="display:none">🔄 NOVA RODADA</button>
-      </div>
+    <div id="cena-res">
+      <img id="bgres" src="img/reveal_player.png" alt="" draggable="false">
+      <img class="ov-cena" src="img/overlay_cena.png" alt="" draggable="false">
+      <!-- provisório: posição do título com a palavra (ajuste no editor) -->
+      <div id="res-titulo" class="hs"></div>
+      <div id="res-lista" class="hs" role="list" aria-label="Jogadores" tabindex="0"></div>
+      <button id="btn-sair-res" class="gbtn" onclick="sairDaSala()" aria-label="Sair da sala"></button>
+      <button id="btn-nova" class="gbtn" onclick="novaRodada()" style="display:none" aria-label="Nova rodada"></button>
     </div>
   </div>
 
@@ -1180,7 +1579,6 @@ window.addEventListener('blur',  ()=> devlog('window blur',  'warn'));
 window.addEventListener('online',  ()=> devlog('REDE: online',  'ok'));
 window.addEventListener('offline', ()=> devlog('REDE: offline', 'err'));
 
-const AVATAR_PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2316161F'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='20' fill='%234A4A6A'%3E👤%3C/text%3E%3C/svg%3E";
 
 // ══════════════════════════════════════════════════════
 //  SERVER TIME — sincronizado via Firebase .info/serverTimeOffset
@@ -1251,13 +1649,14 @@ function getAudio(){
   return audioCtx;
 }
 
-function playTone(freq, type, duration, vol=0.18, delay=0){
+function playTone(freq, type, duration, vol=0.18, delay=0, ate=0){
   try{
     const ctx=getAudio();
     const osc=ctx.createOscillator();
     const gain=ctx.createGain();
     osc.connect(gain); gain.connect(ctx.destination);
     osc.type=type; osc.frequency.setValueAtTime(freq, ctx.currentTime+delay);
+    if(ate) osc.frequency.exponentialRampToValueAtTime(ate, ctx.currentTime+delay+duration);
     gain.gain.setValueAtTime(0, ctx.currentTime+delay);
     gain.gain.linearRampToValueAtTime(vol, ctx.currentTime+delay+0.01);
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+delay+duration);
@@ -1266,7 +1665,7 @@ function playTone(freq, type, duration, vol=0.18, delay=0){
   }catch(e){}
 }
 
-function playNoise(duration, vol=0.12, delay=0){
+function playNoise(duration, vol=0.12, delay=0, freq=400, ate=0){
   try{
     const ctx=getAudio();
     const buf=ctx.createBuffer(1,ctx.sampleRate*duration,ctx.sampleRate);
@@ -1276,7 +1675,8 @@ function playNoise(duration, vol=0.12, delay=0){
     const filter=ctx.createBiquadFilter();
     const gain=ctx.createGain();
     src.buffer=buf;
-    filter.type='bandpass'; filter.frequency.value=400;
+    filter.type='bandpass'; filter.frequency.setValueAtTime(freq, ctx.currentTime+delay);
+    if(ate) filter.frequency.exponentialRampToValueAtTime(ate, ctx.currentTime+delay+duration);
     src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
     gain.gain.setValueAtTime(vol, ctx.currentTime+delay);
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+delay+duration);
@@ -1284,58 +1684,67 @@ function playNoise(duration, vol=0.12, delay=0){
   }catch(e){}
 }
 
-const SFX = {
-  // Jogador entra — acorde ascendente dó-mi-sol
-  join(){ playTone(261,'sine',.12); playTone(329,'sine',.12,0.14,0.08); playTone(392,'sine',.18,0.12,0.16); },
-
-  // Sortear — drum roll + fanfara (tocado via Firebase para todos)
-  sortear(){
-    for(let i=0;i<8;i++) playNoise(0.04,0.08+i*0.01,i*0.055);
-    playTone(523,'sawtooth',.15,0.16,0.48);
-    playTone(659,'sawtooth',.15,0.14,0.60);
-    playTone(784,'sawtooth',.25,0.18,0.72);
-  },
-
-  // Ver palavra — whoosh + tom
-  palavra(){ playNoise(0.18,0.15); playTone(220,'sine',.35,0.12,0.1); },
-
-  // Clique de voto — ploc percussivo
-  voto(){ playTone(800,'square',.04,0.1); playTone(500,'square',.06,0.08,0.04); },
-
-  // Timer tick com pitch progressivo de 15→0s, sobe 3 semitons (880→1046 Hz)
-  // semitom = 2^(1/12); 3 semitons = 2^(3/12) ≈ 1.189
-  tick(restante){
-    const BASE=880, TOPO=880*Math.pow(2,3/12); // ~1046 Hz
-    const t=Math.max(0,Math.min(1,(15-restante)/15));
-    const freq=BASE+(TOPO-BASE)*t;
-    playTone(freq,'sine',.05,0.06);
-  },
-
-  // Revelar impostor — acorde dramático descendente
-  revelar(){
-    playTone(523,'sawtooth',.12,0.2);
-    playTone(415,'sawtooth',.12,0.18,0.14);
-    playTone(330,'sawtooth',.25,0.22,0.28);
-    playNoise(0.08,0.1,0.28);
-  },
-
-  // Vitória — fanfara ascendente
-  vitoria(){
-    [523,659,784,1047].forEach((f,i)=>playTone(f,'sine',.2,0.2,i*0.12));
-    playTone(1047,'sine',.4,0.18,0.5);
-  },
-
-  // Derrota — tom descendente triste
-  derrota(){
-    [440,415,392,330].forEach((f,i)=>playTone(f,'triangle',.22,0.15,i*0.14));
-  },
-
-  // Nova rodada — acorde ascendente limpo
-  novaRodada(){ playTone(392,'sine',.15,0.15); playTone(523,'sine',.15,0.13,0.12); playTone(659,'sine',.2,0.15,0.24); },
-
-  // Sair da sala — swoosh descendente
-  sair(){ playTone(600,'sine',.08,0.14); playTone(400,'sine',.12,0.12,0.08); playTone(250,'sine',.18,0.1,0.18); },
+// Sons sombrios/medievais, sintetizados com Web Audio
+const SFX = (()=>{
+let ctx,mix;
+function A(){
+  if(!ctx){ctx=getAudio();
+    const comp=ctx.createDynamicsCompressor();comp.connect(ctx.destination);
+    mix=ctx.createGain();mix.connect(comp);
+    // reverb de masmorra
+    const len=ctx.sampleRate*1.8,ir=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(let c=0;c<2;c++){const x=ir.getChannelData(c);for(let i=0;i<len;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+    const rv=ctx.createConvolver(),w=ctx.createGain();rv.buffer=ir;w.gain.value=.35;mix.connect(rv);rv.connect(w);w.connect(comp)}
+  ctx.resume();return ctx}
+function env(node,s,dur,vol,atk){const g=ctx.createGain();node.connect(g);g.connect(mix);
+  g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(vol,s+atk);g.gain.exponentialRampToValueAtTime(.001,s+dur)}
+// voz: onda, frequência final, ataque, filtro passa-baixa, tremor (Hz)
+function v(f,dur,vol,d=0,{type='sine',to,atk=.01,lp,trem}={}){A();const s=ctx.currentTime+d+.03,o=ctx.createOscillator();
+  o.type=type;o.frequency.setValueAtTime(f,s);if(to)o.frequency.exponentialRampToValueAtTime(to,s+dur);let out=o;
+  if(lp){const q=ctx.createBiquadFilter();q.frequency.value=lp;out.connect(q);out=q}
+  if(trem){const a=ctx.createGain(),l=ctx.createOscillator(),p=ctx.createGain();a.gain.value=.6;p.gain.value=.4;l.frequency.value=trem;l.connect(p);p.connect(a.gain);out.connect(a);out=a;l.start(s);l.stop(s+dur)}
+  env(out,s,dur,vol,atk);o.start(s);o.stop(s+dur+.05)}
+function n(dur,vol,d=0,f=400,to,type='bandpass'){A();const s=ctx.currentTime+d+.03,b=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate),x=b.getChannelData(0);
+  for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const o=ctx.createBufferSource(),q=ctx.createBiquadFilter();o.buffer=b;q.type=type;
+  q.frequency.setValueAtTime(f,s);if(to)q.frequency.exponentialRampToValueAtTime(to,s+dur);o.connect(q);env(q,s,dur,vol,.005);o.start(s)}
+// instrumentos
+const sino=(f,d=0,vol=.2,dur=2)=>[.5,1,1.19,1.5,2,2.74].forEach((r,i)=>v(f*r,dur/(1+i*.3),vol/(1+i*.5),d));
+const tambor=(d=0,vol=.6)=>{v(120,.45,vol,d,{to:40});n(.14,vol*.5,d,260,null,'lowpass')};
+const trompa=(f,d,dur,vol=.12)=>[.994,1,1.006].forEach(r=>v(f*r,dur,vol,d,{type:'sawtooth',atk:.08,lp:900}));
+const orgao=(fs,d,dur,vol=.1)=>fs.forEach(f=>{v(f,dur,vol,d,{atk:.04});v(f*2,dur,vol*.35,d,{type:'square',atk:.04,lp:1600})});
+const coro=(fs,d,dur,vol=.09)=>fs.forEach(f=>[.996,1.005].forEach(r=>v(f*r,dur,vol,d,{type:'sawtooth',atk:dur*.3,lp:800,trem:5})));
+const rosnado=(f,d,dur,vol=.3)=>{v(f,dur,vol,d,{type:'sawtooth',to:f*.6,atk:.08,lp:500,trem:28});n(dur,vol*.4,d,300)};
+const metal=(d=0,vol=.08)=>{[1247,1873,2591,3319].forEach(f=>v(f,.35,vol,d,{type:'square',lp:5000}));n(.08,.25,d,4000,null,'highpass')};
+const range=(d,dur,f=90)=>v(f,dur,.3,d,{type:'sawtooth',to:f*1.7,atk:.1,lp:1100,trem:19});
+// alaúde: corda pinçada (Karplus-Strong)
+function alaude(f,d=0,vol=.35){A();const sr=ctx.sampleRate,p=Math.round(sr/f),b=ctx.createBuffer(1,sr*1.2,sr),x=b.getChannelData(0);
+  for(let i=0;i<x.length;i++)x[i]=i<p?Math.random()*2-1:(x[i-p]+x[i-p+1])*.497;
+  const o=ctx.createBufferSource();o.buffer=b;const s=ctx.currentTime+d+.03;env(o,s,1.2,vol,.003);o.start(s)}
+const sons={
+  // Alaúde sombrio
+  join(){ [147,175,220,208].forEach((f,i)=>alaude(f,i*.11)); },
+  // Ossos da sorte
+  sortear(){ for(let i=0;i<16;i++)n(.035,.35,i*.06+Math.random()*.02,1200+Math.random()*1800); tambor(1.1,.7); orgao([73,87,110],1.1,1.2); },
+  // Selo quebrado
+  palavra(){ n(.09,.5,0,900); tambor(.02,.35); [294,349,415].forEach((f,i)=>alaude(f,.12+i*.09,.25)); },
+  // Punhal
+  voto(){ metal(0,.05); v(160,.15,.4,.05,{to:55}); },
+  // Gota na masmorra: sobe de tom de 15 a 0
+  tick(restante){ const i=Math.max(0,Math.min(1,(15-restante)/15))*7; v(700+i*30,.12,.2,0,{to:1500+i*40}); },
+  // A besta
+  revelar(){ tambor(0,.8); rosnado(91.7,.05,1.45,.4); [110,139,196].forEach(f=>trompa(f,.05,1.4,.09)); },
+  // Trombetas do rei
+  vitoria(){ [0,.16,.32].forEach(d=>trompa(294,d,.14)); [294,370,440].forEach(f=>trompa(f,.5,1.1,.08)); tambor(.5); },
+  // Maldição
+  derrota(){ coro([147,175,220],0,1.8,.08); v(220,1.8,.15,0,{type:'sawtooth',to:73.4,lp:700}); tambor(1.2,.7); },
+  // Corneta de caça
+  novaRodada(){ trompa(196,0,.25); trompa(294,.25,.9); },
+  // Alaúde sombrio (saída): notas descendentes
+  sair(){ [208,175,147,110].forEach((f,i)=>alaude(f,i*.13)); },
 };
+// falha de áudio nunca interrompe o jogo
+return Object.fromEntries(Object.entries(sons).map(([k,fn])=>[k,(...x)=>{ try{ fn(...x); }catch(e){} }]));
+})();
 
 // ══════════════════════════════════════════════════════
 //  PALAVRAS FALLBACK
@@ -1407,11 +1816,11 @@ function getBadge(id){ return BADGES.find(b=>b.id===id)||null; }
 
 // Thresholds: mais difícil subir, fácil cair. Mínimo sempre 0.
 const PRESTIGE_TIERS = [
-  {min:0,   max:29,  tier:1, title:'Zumbi',      img:'zumbi.png',      color:'#f0ff00'},
-  {min:30,  max:79,  tier:2, title:'Lobisomem',  img:'lobisomem.png',  color:'#0072ff'},
-  {min:80,  max:159, tier:3, title:'Vampiro',    img:'vampiro.png',    color:'#ff0000'},
-  {min:160, max:299, tier:4, title:'Metamorfo',  img:'metamorfo.png',  color:'#7b00ff'},
-  {min:300, max:Infinity, tier:5, title:'Alien', img:'alien.png',      color:'#06ff00'},
+  {min:0, max:29, tier:1, title:'Zumbi', color:'#f0ff00'},
+  {min:30, max:79, tier:2, title:'Lobisomem', color:'#0072ff'},
+  {min:80, max:159, tier:3, title:'Vampiro', color:'#ff0000'},
+  {min:160, max:299, tier:4, title:'Metamorfo', color:'#7b00ff'},
+  {min:300, max:Infinity, tier:5, title:'Alien', color:'#06ff00'},
 ];
 
 function getPrestige(pts){
@@ -1426,7 +1835,7 @@ function getPrestigeStyle(pts){
   const ptsParaProx=nextTier?nextTier.min-p:0;
   const tierRange=nextTier?(nextTier.min-t.min):1;
   const progressPct=nextTier?Math.min(100,Math.round((p-t.min)/tierRange*100)):100;
-  return {tier:t.tier, title:t.title, color:t.color, img:t.img,
+  return {tier:t.tier, title:t.title, color:t.color,
     pts:p, ptsParaProx, progressPct, isMax:t.tier===5};
 }
 
@@ -1439,7 +1848,7 @@ function nomeHTML(nome, pts){
 // Rank title — branco dentro do chip (CSS cuida), colorido fora
 function rankBoxHTML(pts){
   const s=getPrestigeStyle(pts||0);
-  return `<span style="font-size:.9rem;color:${s.color};letter-spacing:.5px;text-transform:uppercase">${s.title} · ${s.pts}pt</span>`;
+  return `<span style="font-size:.9rem;color:${s.color};letter-spacing:.5px;text-transform:uppercase"><span class="rank-titulo">${s.title}</span> · ${s.pts}pt</span>`;
 }
 
 // Borda do avatar com cor do rank
@@ -1448,28 +1857,20 @@ function avatarTierStyle(pts){
   return `border-color:${s.color}!important;box-shadow:0 0 0 2px ${s.color}44!important;`;
 }
 
-// Aplica imagem pixel art cobrindo o chip inteiro + borda colorida do rank
-function applyChipStyle(el, pts, isMe){
-  const s=getPrestigeStyle(pts||0);
-  const c=s.color;
-  el.style.borderColor=c;
-  el.style.boxShadow=`0 0 8px ${c}66`;
-
-  // Usa <img> como background real — cobre tudo (object-fit:fill mantém pixel art sem distorção)
-  let bg=el.querySelector('.chip-bg');
-  if(!bg){
-    bg=document.createElement('img');
-    bg.className='chip-bg';
-    bg.alt='';
-    el.insertBefore(bg, el.firstChild);
-  }
-  bg.src=s.img;
-
-  // z-index no conteúdo para ficar sobre a imagem
-  el.querySelectorAll('.chip-info,.avatar,.badges-right').forEach(n=>{
-    n.style.position='relative';
-    n.style.zIndex='1';
-  });
+// Rank na tela de perfil (textos + barra por baixo da arte)
+const PERFIL_BG=['','zombie','lobisomem','vampire','meta','alien'];
+['zombie','lobisomem','vampire','meta','alien'].forEach(n=>{ new Image().src='img/pf_'+n+'.png'; });
+function renderRankPerfil(pts){
+  const s=getPrestigeStyle(pts||0), c=s.color;
+  const bg=$('bgperfil'), src='img/pf_'+PERFIL_BG[s.tier]+'.png';
+  if(bg && !bg.src.endsWith(src)) bg.src=src;
+  const prox=s.isMax?'':(PRESTIGE_TIERS[s.tier]?.title||'');
+  const set=(id,t)=>{ const e=$(id); if(e) e.textContent=t; };
+  const r=$('rankatual'); if(r){ r.textContent=s.title; r.style.color=c; }
+  set('pontostotais',`${pts||0} pontos totais`);
+  set('pontosparaproximaclasse', s.isMax?'Rank máximo atingido!':`${s.ptsParaProx}pt para ${prox}`);
+  const f=$('barraprogresso')?.firstElementChild;
+  if(f){ f.style.width=s.progressPct+'%'; f.style.background=c; }
 }
 
 // Card de rank grande pro menu principal
@@ -1481,9 +1882,6 @@ function rankCardHTML(pts){
   return `
   <div style="position:relative;overflow:hidden;background:var(--card);
     padding:16px 20px;border:2px solid ${c};box-shadow:3px 3px 0 rgba(0,0,0,.8);">
-    <img src="${s.img}" alt="" style="position:absolute;top:0;right:0;height:100%;width:auto;
-      pointer-events:none;z-index:0;
-      image-rendering:pixelated;image-rendering:-moz-crisp-edges;">
     <div style="position:relative;z-index:1">
       <div style="font-size:.85rem;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-bottom:6px">Seu rank</div>
       <div style="font-family:'VT323',monospace;font-size:1.8rem;color:${c}">${s.title}</div>
@@ -1531,7 +1929,32 @@ function participantes(){
     .map(([k,j])=>({...j,...(_jogadores[k]||{}),id:j.id||keyToId(k)}))
     .filter(j=>!j.espectador);
 }
-function avatarImg(url){ return /^https:\/\/[^\s"'<>]+$/.test(url||'') ? url : AVATAR_PLACEHOLDER; }
+// ── Foto de perfil: fundo #192128; iniciais enquanto não há foto ou não carregou ──
+const _fotosOk=new Set(), _fotosPend=new Set();
+function fotoValida(url){ return /^https:\/\/[^\s"'<>]+$/.test(url||''); }
+function iniciaisImg(nome){
+  const p=String(nome||'').trim().split(/\s+/).filter(Boolean);
+  const ini=(p.length?[p[0],...(p.length>1?[p[p.length-1]]:[])].map(w=>Array.from(w)[0]).join(''):'?').toUpperCase();
+  const txt=ini.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="160" height="160"><rect width="40" height="40" fill="#192128"/><text x="20" y="21" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="18" fill="#fff">${txt}</text></svg>`);
+}
+function avatarImg(url,nome){
+  if(!fotoValida(url)) return iniciaisImg(nome);
+  if(_fotosOk.has(url)) return url;
+  if(!_fotosPend.has(url)){
+    _fotosPend.add(url);
+    const im=new Image();
+    im.onload=()=>{ _fotosOk.add(url); _fotosPend.delete(url); document.querySelectorAll('img[data-foto]').forEach(el=>{ if(el.dataset.foto===url) el.src=url; }); };
+    im.onerror=()=>_fotosPend.delete(url);
+    im.src=url;
+  }
+  return iniciaisImg(nome);
+}
+function fotoAttr(url,nome){ return `src="${esc(avatarImg(url,nome))}"`+(fotoValida(url)?` data-foto="${esc(url)}"`:''); }
+function porFoto(img,url,nome){
+  if(fotoValida(url)) img.dataset.foto=url; else delete img.dataset.foto;
+  img.src=avatarImg(url,nome);
+}
 
 // ══════════════════════════════════════════════════════
 //  FIREBASE HELPERS
@@ -1771,24 +2194,16 @@ function mostrarSetup(){
   $('inp-displayname').value = nome;
   // Avatar com borda de tier
   const av=$('setup-avatar');
-  av.src = avatarImg(avatar);
-  av.style.cssText += ';'+avatarTierStyle(pts);
+  porFoto(av,avatar,nome);
   // Rank card grande
   const rankCard=$('setup-rank-card');
   if(rankCard) rankCard.innerHTML = rankCardHTML(pts);
-  // Botão de rejoin se havia sala ativa
-  const ultimaSala = localStorage.getItem('_imp_sala');
-  const btnRejoin = $('btn-rejoin');
-  if(ultimaSala && btnRejoin){
-    $('rejoin-code').textContent = ultimaSala;
-    btnRejoin.style.display = '';
-  } else if(btnRejoin){
-    btnRejoin.style.display = 'none';
-  }
+  renderRankPerfil(pts);
   // preenche código se vier na URL
   const params=new URLSearchParams(location.search);
   const salaParam=params.get('sala');
   if(salaParam) $('inp-codigo').value=salaParam.toUpperCase();
+  else if(!$('inp-codigo').value){ try{ $('inp-codigo').value=(localStorage.getItem('_imp_ultima_sala')||'').toUpperCase(); }catch(_){} }
   showScreen('s-setup');
   // Listener em tempo real do próprio placarTotal
   if(ME?.uid) iniciarListenerMeuPlacar();
@@ -1803,6 +2218,7 @@ async function salvarNome(){
     await upd(`users/${ME.uid}`,{nome});
     ME_PROFILE.nome=nome;
     $('setup-nome-display').textContent=nome;
+    porFoto($('setup-avatar'),ME_PROFILE.avatarUrl||ME.photoURL||'',nome);
     setOk('st-nome','Salvo!');
     setTimeout(()=>clearErr('st-nome'),2000);
   }catch(e){ setErr('st-nome','Erro ao salvar.'); }
@@ -1950,7 +2366,7 @@ async function confirmarCrop(){
 
     await upd(`users/${uid}`,{avatarUrl:url});
     ME_PROFILE.avatarUrl=url;
-    $('setup-avatar').src=url;
+    porFoto($('setup-avatar'),url,ME_PROFILE.nome);
     statusEl.textContent='';
     setOk('st-nome','Avatar atualizado!');
     setTimeout(()=>clearErr('st-nome'),2500);
@@ -2084,18 +2500,6 @@ function _bindInputListeners(){
   bind('ca-senha',  'keydown',e=>{if(e.key==='Enter')cadastrar();});
 }
 
-async function rejoinSala(){
-  const cod = localStorage.getItem('_imp_sala');
-  if(!cod) return;
-  clearErr('st-setup');
-  const nome = ME_PROFILE?.nome || ME.displayName || ME.email?.split('@')[0] || 'Jogador';
-  try{
-    const info = await get(`salas/${cod}/info`);
-    if(!info){ localStorage.removeItem('_imp_sala'); $('btn-rejoin').style.display='none'; throw new Error('Sala não existe mais.'); }
-    await entrarSala(nome, cod);
-  }catch(e){ setErr('st-setup', e.message); }
-}
-
 async function entrarOuCriar(){
   const raw=$('inp-codigo').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
   clearErr('st-setup');
@@ -2128,6 +2532,7 @@ async function criarSala(nome, codCustom){
   await _gravarJogador(cod, uid, nome);
   SALA=cod;
   localStorage.setItem('_imp_sala', cod);
+  try{ localStorage.setItem('_imp_ultima_sala', cod); }catch(_){}
   configurarPresenca();
   iniciarListeners();
 }
@@ -2138,6 +2543,7 @@ async function entrarSala(nome, cod){
   await _gravarJogador(cod, ME.uid, nome);
   SALA=cod;
   localStorage.setItem('_imp_sala', cod);
+  try{ localStorage.setItem('_imp_ultima_sala', cod); }catch(_){}
   configurarPresenca();
   iniciarListeners();
 }
@@ -2176,18 +2582,6 @@ function configurarPresenca(){
   db.ref('.info/connected').on('value', connectedListener);
 }
 
-function compartilharCodigo(){
-  const url=location.href.split('?')[0]+'?sala='+SALA;
-  if(navigator.share){
-    navigator.share({title:'🕵️ Impostor',text:`Entre na sala ${SALA}`,url}).catch(()=>{});
-  } else {
-    navigator.clipboard.writeText(url).then(()=>{
-      $('btn-copiar').textContent='copiado!';
-      setTimeout(()=>$('btn-copiar').textContent='📤 compartilhar',2000);
-    });
-  }
-}
-
 // ══════════════════════════════════════════════════════
 //  LISTENERS
 // ══════════════════════════════════════════════════════
@@ -2199,7 +2593,6 @@ function iniciarListeners(){
   listen('privado',   `salas/${SALA}/privado/${idKey(ME.uid)}`, onPrivadoChanged);
   listen('snapshot',  `salas/${SALA}/snapshot`,  onSnapshotChanged);
   listen('resultado', `salas/${SALA}/resultado`, onResultadoChanged);
-  listen('historico', `salas/${SALA}/historico`, onHistoricoChanged);
   listen('timer',     `salas/${SALA}/timer`,     onTimerChanged);
   iniciarListenerPlacarTotal();
   showScreen('s-lobby');
@@ -2241,8 +2634,8 @@ function iniciarListenerMeuPlacar(){
     const rankCard=$('setup-rank-card');
     if(rankCard && document.querySelector('.screen.active')?.id==='s-setup'){
       rankCard.innerHTML = rankCardHTML(val);
+      renderRankPerfil(val);
       const av=$('setup-avatar');
-      if(av){ av.style.border='3px solid'; av.style.cssText += ';'+avatarTierStyle(val); }
     }
   });
 }
@@ -2313,7 +2706,6 @@ function onVotosChanged(votos){
   renderFase();
 }
 
-function onHistoricoChanged(hist){ _historico=hist||{}; renderHistorico(); }
 
 // ══════════════════════════════════════════════════════
 //  RENDER DISPATCH
@@ -2329,40 +2721,85 @@ function renderFase(){
 // ══════════════════════════════════════════════════════
 //  RENDER — LOBBY
 // ══════════════════════════════════════════════════════
+function setTog(img, ativo, clicavel){
+  // só troca a imagem: ligado = papel_*_on.png, desligado = papel_*_off.png
+  const on=img.dataset.on, offs=img.dataset.off.split('|');
+  const i=Number(img.dataset.offi||0);
+  const quer=(!ativo && i<offs.length)?offs[i]:on;
+  if(!img.onerror){
+    img.onerror=()=>{
+      const k=Number(img.dataset.offi||0);
+      if(offs.includes(img.dataset.cur)){
+        img.dataset.offi=String(k+1);
+        const nx=(k+1<offs.length)?offs[k+1]:on;
+        img.dataset.cur=nx; img.src=encodeURI(nx);
+      }
+    };
+  }
+  if(img.dataset.cur!==quer){ img.dataset.cur=quer; img.src=encodeURI(quer); }
+  img.classList.toggle('clk', !!clicavel);
+}
+
+async function toggleModo(chave){
+  if(_info?.host!==ME.uid) return;
+  if(Object.keys(_jogadores).length<4) return;
+  const novo={
+    poltergeistAtivo:!!_config.poltergeistAtivo,
+    lunaticoAtivo:!!_config.lunaticoAtivo,
+    timerMinutos:Number(_config.timerMinutos)||0,
+    categorias:Array.isArray(_config.categorias)?_config.categorias:[],
+  };
+  novo[chave]=!novo[chave];
+  _config=novo;
+  renderLobby();
+  renderCfgToggles();
+  try{ await set(`salas/${SALA}/config`, novo); }catch(e){}
+}
+
+// ── arte do card por rank e por host (cardplayer_* / cardhost_*) ──
+const CARD_NOMES=['','zombie','lobisomem','vampiro','meta','alien'];
+function cardArt(tier,host){ return 'img/card'+(host?'host':'player')+'_'+(CARD_NOMES[tier]||'zombie')+'.png'; }
+(function(){
+  CARD_NOMES.slice(1).forEach(n=>['host','player'].forEach(t=>{ new Image().src='img/card'+t+'_'+n+'.png'; }));
+  const im=new Image();
+  im.onload=()=>{ if(im.naturalWidth&&im.naturalHeight){ const r=document.documentElement; r.style.setProperty('--card-ar',im.naturalWidth/im.naturalHeight); r.classList.add('card-ar'); } };
+  im.src=cardArt(1,false);
+})();
+
+function tituloSala(c){ c=String(c||''); return c.charAt(0).toUpperCase()+c.slice(1).toLowerCase(); }
+
 function renderLobby(){
   if(document.querySelector('.screen.active')?.id!=='s-lobby') showScreen('s-lobby');
-  $('lobby-code').textContent=SALA;
-
   const lista=Object.values(_jogadores).sort((a,b)=>a.ts-b.ts);
+  const dono=lista.find(j=>j.id===_info.host)?.nome;
+  const letreiro=tituloSala(SALA)+(dono?' · Sala de '+dono:(_info?.nomeSala?' · '+_info.nomeSala:''));
+  if($('lobby-code').textContent!==letreiro) $('lobby-code').textContent=letreiro;
+
 
   const container=$('lobby-players');
   container.innerHTML='';
+  const souHostL=_info.host===ME.uid;
   lista.forEach(j=>{
     const nome=j.nome||'(sem nome)';
-    const chip=document.createElement('div');
-    chip.className='player-chip'+(j.online===false?' offline':'');
     const pts=j.placarTotal||0;
-    const avStyle=avatarTierStyle(pts);
-    let badgesInner='';
-    if(j.id===ME.uid) badgesInner+='<span class="badge badge-you">Você</span>';
-    // Badge emoji exibido
+    const rankStyle=getPrestigeStyle(pts);
+    const row=document.createElement('div');
+    row.className='gcard lobby'+(j.online===false?' offline':'');
     const badgeEmoji=j.badgeExibido?`<span class="chip-badge-emoji" onclick="abrirStatsModal('${j.id}',event)">${j.badgeExibido}</span>`:'';
-    if(_info.host===ME.uid&&j.id!==ME.uid){
-      badgesInner+=`<button class="host-btn" onclick="passarHost('${j.id}')" title="Passar host para ${esc(nome)}">👑</button>`;
-      badgesInner+=`<button class="kick-btn" onclick="kickar('${j.id}')" title="Remover">✕</button>`;
+    let acoes='';
+    if(souHostL&&j.id!==ME.uid){
+      acoes+=`<button class="gk gk-host" onclick="passarHost('${j.id}')" title="Passar host para ${esc(nome)}" aria-label="Passar host para ${esc(nome)}">👑</button>`;
+      acoes+=`<button class="gk gk-kick" onclick="kickar('${j.id}')" title="Remover" aria-label="Remover ${esc(nome)}">❌</button>`;
     }
     const hostCrown=j.id===_info.host?' 👑':'';
-    const offlineLabel=j.online===false?'<span class="offline-label"><span class="offline-spinner"></span>offline</span>':'';
-    chip.innerHTML=`
-      <img class="avatar" src="${avatarImg(j.avatarUrl)}" alt=""
-        onerror="this.onerror=null;this.src=AVATAR_PLACEHOLDER" style="width:36px;height:36px;${avStyle}">
-      <div class="chip-info">
-        <div class="chip-name">${nomeHTML(nome, pts)}${hostCrown}${offlineLabel}</div>
-        <div class="chip-rank">${rankBoxHTML(pts)}</div>
-      </div>
-      <div class="badges-right">${badgeEmoji}${badgesInner}</div>`;
-    applyChipStyle(chip, pts, j.id===ME.uid);
-    container.appendChild(chip);
+    const offlineTxt=j.online===false?' <small>(offline)</small>':'';
+    row.innerHTML=`
+      <img class="gcard-bg" src="${cardArt(rankStyle.tier,souHostL&&j.id!==ME.uid)}" alt="">
+      <div class="gfoto"><img ${fotoAttr(j.avatarUrl,j.nome)} alt=""></div><img class="gpfpframe" src="img/pfp_frame.png" alt="">
+      <div class="gnome"><span class="gn-txt">${nomeHTML(nome,pts)}${hostCrown}${offlineTxt}</span></div>${badgeEmoji}
+      <div class="grank" style="color:${rankStyle.color}"><span class="rank-titulo">${rankStyle.title}</span> · ${pts}pt</div>
+      ${acoes}`;
+    container.appendChild(row);
   });
 
   const isHost=_info.host===ME.uid;
@@ -2396,6 +2833,14 @@ function renderLobby(){
   const n = lista.length;
   // desabilita ambos se < 4 jogadores; com 4+ ambos liberados e podem coexistir
   const bloqueado = n<4;
+  // toggles de papéis (imagem): ligado = cor, desligado = fade
+  const ehHost=_info.host===ME.uid;
+  $('cena-lobby').classList.toggle('host',ehHost);
+  const bgL=ehHost?'img/lobby_host.png':'img/lobby_player.png';
+  if($('bglobby').getAttribute('src')!==bgL) $('bglobby').setAttribute('src',bgL);
+  setTog($('lb-polt'), !!_config.poltergeistAtivo, ehHost&&!bloqueado);
+  setTog($('lb-lun'),  !!_config.lunaticoAtivo,    ehHost&&!bloqueado);
+  renderCfgToggles();
   if(rowPolt){ rowPolt.style.opacity = bloqueado?'.35':'1'; rowPolt.style.pointerEvents = bloqueado?'none':''; }
   if(rowLun){ rowLun.style.opacity = bloqueado?'.35':'1'; rowLun.style.pointerEvents = bloqueado?'none':''; }
   // se ficou bloqueado mas estava ativo, salva no Firebase
@@ -2432,7 +2877,7 @@ function tickTimer(){
   const min=Math.floor(restanteSeg/60);
   const seg=restanteSeg%60;
   el.style.display='block';
-  el.textContent=`⏱️ ${min}:${String(seg).padStart(2,'0')}`;
+  el.textContent=`${min}:${String(seg).padStart(2,'0')}`;
 
   const urgente=restanteSeg<=10 && restanteSeg>0;
   el.classList.toggle('urgente', urgente);
@@ -2445,7 +2890,7 @@ function tickTimer(){
 
   if(restanteSeg<=0){
     el.classList.remove('urgente');
-    el.textContent='⏱️ 0:00';
+    el.textContent='0:00';
     if(_ultimoTickVibrado!==0){ _ultimoTickVibrado=0; vibrar(VIBRA.timerFim); }
     // Host revela ao zerar; qualquer outro jogador assume se o host não revelou em 5s
     // (aba em segundo plano, queda de rede). O servidor garante uma única apuração.
@@ -2484,6 +2929,10 @@ function renderQuestioning(){
   $('btn-revelar-q').style.display=isHost?'':'none';
   $('btn-cancelar-q').style.display=isHost?'':'none';
   $('btn-reiniciar-q').style.display=isHost?'':'none';
+  $('cena-game').classList.toggle('normal',!isHost);
+  const bgSrc=isHost?'img/bg_gameplay.png':'img/bg_player_gameplay.png';
+  $('q-nome').textContent=tituloSala(SALA)+(_info?.nomeSala?' · '+_info.nomeSala:'');
+  if($('bggame').getAttribute('src')!==bgSrc) $('bggame').setAttribute('src',bgSrc);
 
   renderVoteGrid('q-vote-grid');
   const qVoteStatus=$('q-vote-status');
@@ -2491,62 +2940,52 @@ function renderQuestioning(){
 }
 
 function fitWordFont(el, text){
-  // Ajusta font-size para o texto caber no word-box (máx 2.4rem, mín 1.1rem)
-  const len = [...text].length; // conta caracteres unicode
-  const size = len <= 10 ? 2.4
-             : len <= 16 ? 2.0
-             : len <= 22 ? 1.6
-             : 1.2;
-  el.style.fontSize = size + 'rem';
-}
-
-function toggleWordQ(){
-  const el=$('q-word-el'), hint=$('q-word-hint');
-  const subEl=$('q-word-sub'); // label de papel abaixo da palavra
-
-  if(!qWordShown){
-    SFX.palavra();
-    const meuPapel = _privado?.papel || 'normal';
-    let texto, subTexto='', subCor='';
-
-    if(meuPapel==='impostor'){
-      texto    = '🕵️ IMPOSTOR';
-    } else if(meuPapel==='poltergeist'){
-      texto    = myWord;
-      subTexto = '👻 Poltergeist';
-      subCor   = '#FF9800';
-    } else {
-      // normal ou lunatico — lunático não sabe que é lunático
-      texto = myWord;
-    }
-
-    el.className='word-revealed';
-    el.textContent=texto;
-    fitWordFont(el, texto);
-
-    if(subEl){
-      subEl.textContent = subTexto;
-      subEl.style.color = subCor;
-      subEl.style.display = subTexto ? '' : 'none';
-    }
-
-    hint.textContent='toque para esconder';
-    qWordShown=true;
-    setTimeout(()=>{
-      if(qWordShown){
-        el.className='word-hidden'; el.textContent='● ● ●';
-        el.style.fontSize='';
-        if(subEl){ subEl.textContent=''; subEl.style.display='none'; }
-        hint.textContent='toque aqui para revelar'; qWordShown=false;
-      }
-    },4000);
-  } else {
-    el.className='word-hidden'; el.textContent='● ● ●';
-    el.style.fontSize='';
-    if(subEl){ subEl.textContent=''; subEl.style.display='none'; }
-    hint.textContent='toque aqui para revelar'; qWordShown=false;
+  // maior fonte que cabe na largura do campo (altura do campo como teto)
+  const box=el.parentElement;
+  let fs=Math.floor(el.clientHeight*0.9);
+  el.style.setProperty('font-size',fs+'px','important');
+  while(el.scrollWidth>el.clientWidth && fs>8){
+    fs--; el.style.setProperty('font-size',fs+'px','important');
   }
 }
+
+function mostrarWordQ(){
+  if(qWordShown) return;
+  const el=$('q-word-el'), subEl=$('q-word-sub');
+  SFX.palavra();
+  const meuPapel=_privado?.papel||'normal';
+  let texto, subTexto='', subCor='';
+  if(meuPapel==='impostor'){
+    texto='Impostor';
+  } else if(meuPapel==='poltergeist'){
+    texto=myWord; subTexto='👻 Poltergeist'; subCor='#FF9800';
+  } else {
+    texto=myWord; // normal ou lunático — lunático não sabe que é lunático
+  }
+  el.className='word-revealed';
+  el.textContent=texto;
+  fitWordFont(el, texto);
+  if(subEl){ subEl.textContent=subTexto; subEl.style.color=subCor; subEl.style.display=subTexto?'':'none'; }
+  qWordShown=true;
+}
+
+function esconderWordQ(){
+  if(!qWordShown) return;
+  const el=$('q-word-el'), subEl=$('q-word-sub');
+  el.className='word-hidden'; el.textContent='● ● ●'; el.style.fontSize='';
+  if(subEl){ subEl.textContent=''; subEl.style.display='none'; }
+  qWordShown=false;
+}
+
+// segurar = revela · soltar = esconde
+(function(){
+  const box=$('q-word-box'); if(!box) return;
+  box.addEventListener('pointerdown',e=>{ e.preventDefault(); try{box.setPointerCapture(e.pointerId);}catch(_){} mostrarWordQ(); });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>box.addEventListener(t,esconderWordQ));
+  box.addEventListener('contextmenu',e=>e.preventDefault());
+  window.addEventListener('blur',esconderWordQ);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) esconderWordQ(); });
+})();
 
 // ══════════════════════════════════════════════════════
 //  VOTE GRID
@@ -2562,67 +3001,31 @@ function renderVoteGrid(gridId){
   ativos.forEach(j=>{
     const jaVotou=!!_votos[idKey(j.id)];
     const nome=j.nome||'(sem nome)';
-    const qtd=contagem[j.id]||0;
-    const pct=totalVotos>0?Math.round(qtd/totalVotos*100):0;
     const pts=j.placarTotal||0;
-    const avStyle=avatarTierStyle(pts);
     const rankStyle=getPrestigeStyle(pts);
     const row=document.createElement('div');
-    row.className='vote-row'+(meuVoto===j.id?' voted-by-me':'')+(j.online===false?' offline':'');
+    row.className='gcard'+(j.online===false?' offline':'');
     row.onclick=()=>{ SFX.voto(); votar(j.id,j.nome); };
-    const offlineBadge=j.online===false?'<span class="offline-label"><span class="offline-spinner"></span>offline</span>':'';
-    const votantes = Object.entries(_votos)
-  .filter(([,v]) => v.votadoId === j.id)
-  .map(([k]) => {
-    const uid = keyToId(k);
-    return ativos.find(x => x.id === uid) || null;
-  })
-  .filter(Boolean);
-
-const BASE_SIZE = 30;
-const MIN_OVERLAP = 2;
-const MAX_OVERLAP = 14;
-const overlap = votantes.length <= 4
-  ? MIN_OVERLAP
-  : Math.min(MAX_OVERLAP, MIN_OVERLAP + (votantes.length - 4) * 3);
-
-const miniFotos = votantes.map((vt, i) => {
-  const right = i * (BASE_SIZE - overlap);
-  return `<img src="${avatarImg(vt.avatarUrl)}" alt=""
-    onerror="this.onerror=null;this.src=AVATAR_PLACEHOLDER"
-    style="position:absolute;bottom:4px;right:${right}px;
-    width:${BASE_SIZE}px;height:${BASE_SIZE}px;
-    object-fit:cover;image-rendering:pixelated;
-    border:1px solid rgba(0,0,0,.6);
-    border-radius:2px;z-index:${10+i};">`;
-}).reverse().join('');
-
-const miniFotosWrap = votantes.length
-  ? `<div style="position:absolute;bottom:0;right:0;
-      height:100%;pointer-events:none;z-index:2;
-      width:${Math.max(BASE_SIZE, BASE_SIZE + (votantes.length-1)*(BASE_SIZE-overlap))}px;">
-      ${miniFotos}
-    </div>`
-  : '';
+    const votantes=Object.entries(_votos)
+      .filter(([,v])=>v.votadoId===j.id)
+      .map(([k])=>{ const uid=keyToId(k); return ativos.find(x=>x.id===uid)||null; })
+      .filter(Boolean);
+    // largura de cada fotinha = 7.5% do card; até 3 votos há espaço entre elas, depois passam a se sobrepor
+    const W=7.5, ov=Math.min(0.7,-0.18+Math.max(0,votantes.length-3)*0.12);
+    const step=W*(1-ov);
+    const fotinhas=votantes.map((vt,i)=>
+      `<span class="gv" style="left:${(82.35-i*step).toFixed(2)}%;z-index:${3+i}">`+
+      `<img ${fotoAttr(vt.avatarUrl,vt.nome)} alt="">`+
+      `<img class="gframe" src="img/frame_voto.png" alt=""></span>`).join('');
+    const offlineTxt=j.online===false?' <small>(offline)</small>':'';
     row.innerHTML=`
-  <img class="vote-row-rankbg" src="${rankStyle.img}" alt="">
-  <div style="position:relative;z-index:1;flex-shrink:0;width:22px;display:flex;align-items:center;justify-content:center;">
-    ${jaVotou
-      ? '<svg width="20" height="20" viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" rx="2" fill="none" stroke="#4CAF50" stroke-width="2"/><polyline points="4,10 8,14 16,6" fill="none" stroke="#4CAF50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-      : '<svg width="20" height="20" viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" rx="2" fill="none" stroke="#4A4A6A" stroke-width="2"/></svg>'
-    }
-  </div>
-  <img class="avatar" src="${avatarImg(j.avatarUrl)}" alt=""
-    onerror="this.onerror=null;this.src=AVATAR_PLACEHOLDER" style="${avStyle}">
-  <div style="flex:1;min-width:0;position:relative;z-index:1;display:flex;flex-direction:column;gap:4px;">
-    <div style="font-size:1.1rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)">${nomeHTML(nome,pts)}${j.id===ME.uid?' <small style="color:var(--sub)">(você)</small>':''}${offlineBadge}</div>
-    <div style="font-size:.85rem;color:${rankStyle.color};text-shadow:0 1px 3px rgba(0,0,0,.9);letter-spacing:.5px;text-transform:uppercase">${rankStyle.title} · ${pts}pt</div>
-    <div style="height:3px;background:rgba(255,255,255,.08);overflow:hidden;width:100%;max-width:120px">
-      <div style="height:100%;background:${rankStyle.color};width:${pct}%;transition:width .35s ease;opacity:.8"></div>
-    </div>
-  </div>
-  ${miniFotosWrap}`;
- grid.appendChild(row);
+      <img class="gcard-bg" src="${cardArt(rankStyle.tier,false)}" alt="">
+      <div class="gfoto"><img ${fotoAttr(j.avatarUrl,j.nome)} alt=""></div><img class="gpfpframe" src="img/pfp_frame.png" alt="">
+      <div class="gnome"><span class="gn-txt">${nomeHTML(nome,pts)}${offlineTxt}</span></div>
+      <div class="grank" style="color:${rankStyle.color}"><span class="rank-titulo">${rankStyle.title}</span> · ${pts}pt</div>
+      ${j.badgeExibido?`<span class="chip-badge-emoji" style="pointer-events:none">${j.badgeExibido}</span>`:''}
+      ${fotinhas}`;
+    grid.appendChild(row);
   });  // fecha ativos.forEach
 
   const statusEl=$('q-vote-status');
@@ -2634,158 +3037,96 @@ const miniFotosWrap = votantes.length
 // ══════════════════════════════════════════════════════
 //  RESULTADO
 // ══════════════════════════════════════════════════════
+// Palavra revelada: centralizada; se não couber, rola como letreiro
+function mostrarPalavra(palavra){
+  const box=$('res-titulo');
+  if(palavra!==undefined) box.dataset.palavra=palavra;
+  const txt=box.dataset.palavra||'';
+  box.className='hs';
+  box.innerHTML='<div class="faixa"><span></span></div>';
+  const faixa=box.firstChild, span=faixa.firstChild;
+  span.textContent=txt;
+  // encolhe até 60% antes de virar letreiro
+  box.style.fontSize='';
+  const base=parseFloat(getComputedStyle(box).fontSize);
+  for(let fs=base; box.clientWidth && span.offsetWidth>box.clientWidth && fs>base*.6;) box.style.fontSize=(fs-=.5)+'px';
+  if(!box.clientWidth || span.offsetWidth<=box.clientWidth) return;
+  const copia=span.cloneNode(true); copia.setAttribute('aria-hidden','true');
+  faixa.appendChild(copia);
+  box.classList.add('rola');
+  box.style.setProperty('--dur',Math.max(5,txt.length*.35)+'s');
+}
+if('ResizeObserver' in window) new ResizeObserver(()=>requestAnimationFrame(()=>mostrarPalavra())).observe($('res-titulo'));
+if(document.fonts) document.fonts.ready.then(()=>mostrarPalavra());
+
+// Entrada dos cards na revelação: começam abaixo e sobem; o fade termina um pouco antes do deslize.
+// Se a lista for redesenhada no meio, a animação continua do mesmo ponto.
+const REVELA_MS=1600; // duração da música de revelar
+let _revelaT0=-1e9;
+function animarRevelacao(){
+  const t=performance.now()-_revelaT0;
+  if(t>REVELA_MS+1100) return;
+  $('res-lista').querySelectorAll('.res-card').forEach((el,i)=>{
+    if(!el.animate) return;
+    const delay=REVELA_MS+Math.min(i,8)*60;
+    const anima=(quadros,duration,easing)=>{ el.animate(quadros,{duration,delay,easing,fill:'backwards'}).currentTime=t; };
+    anima([{transform:'translateY(24px)'},{transform:'translateY(0)'}],600,'cubic-bezier(.33,1,.68,1)');
+    anima([{opacity:0},{opacity:1}],450,'cubic-bezier(.33,0,.67,1)');
+  });
+}
+
 function renderResultado(){
   if(document.querySelector('.screen.active')?.id!=='s-resultado') showScreen('s-resultado');
-  const R=_resultado;
-  if(!R){ $('res-list').innerHTML=''; return; }
+  const R=_resultado, lista=$('res-lista');
+  if(!R){ lista.innerHTML=''; lista._html=''; return; }
 
-  const ativos=participantes().sort((a,b)=>a.ts-b.ts);
   const pontos=R.pontos||{};
-  const ptsDe=id=>pontos[idKey(id)]?.pts||0;
-  const papelDe=id=>pontos[idKey(id)]?.papel||'normal';
-  const impostorPegou=R.impostorPegou, poltergeistVenceu=R.poltergeistVenceu;
+  const poltVenceu=!!(R.poltergeistId && !R.impostorPegou && R.poltergeistVenceu);
+  const destaqueId=poltVenceu?R.poltergeistId:R.impostorId;
+  // destaque primeiro; os demais na ordem de entrada
+  const ativos=participantes().sort((a,b)=>(b.id===destaqueId)-(a.id===destaqueId)||a.ts-b.ts);
+  const PAPEL={impostor:'Impostor',poltergeist:'👻 Poltergeist',lunatico:'🌀 Lunático',normal:'Jogador'};
 
-  const list=$('res-list');
-  list.innerHTML='';
+  mostrarPalavra(R.palavra||'—');
 
-  const resTitulo = $('res-titulo');
-if(resTitulo) resTitulo.innerHTML = 'A palavra era: <span style="color:var(--accent);font-family:\'VT323\',monospace;font-size:1.1em;letter-spacing:2px">' + esc(R.palavra||'—') + '</span>';
+  const html=ativos.map(j=>{
+    const reg=pontos[idKey(j.id)]||{};
+    const papel=j.id===R.impostorId?'impostor':(PAPEL[reg.papel]?reg.papel:'normal');
+    const pts=Number(reg.pts)||0;
+    const cls=pts>0?'pts-pos':pts<0?'pts-neg':'pts-zero';
+    const rank=getPrestigeStyle(Number(j.placarTotal)||0); // rank = pontos totais, como no lobby
+    return `<div class="gcard res-card papel-${papel}${j.id===ME.uid?' is-me':''}" role="listitem">
+      <img class="gcard-bg" src="${cardArt(rank.tier,false)}" alt="">
+      <div class="gfoto"><img ${fotoAttr(j.avatarUrl,j.nome)} alt=""></div><img class="gpfpframe" src="img/pfp_frame.png" alt="">
+      <div class="gnome"><span class="gn-txt">${esc(j.nome||'(sem nome)')}</span><span class="res-pts ${cls}">${pts>0?'+':''}${pts}pt</span></div>
+      <div class="grank"><span class="papel">${PAPEL[papel]}</span> · <span style="color:${rank.color}">${Number(j.placar)||0}pt</span></div>
+      ${j.badgeExibido?`<span class="chip-badge-emoji" style="pointer-events:none">${j.badgeExibido}</span>`:''}
+    </div>`;
+  }).join('');
+  if(lista._html!==html){ lista._html=html; lista.innerHTML=html; } // preserva a rolagem
 
-  // ── Poltergeist em destaque (laranja) antes do impostor, se ele venceu
-  const poltergeistId=R.poltergeistId||'';
-  if(poltergeistId && !impostorPegou && poltergeistVenceu){
-    const polt=ativos.find(j=>j.id===poltergeistId);
-    if(polt){
-      const poltPts=ptsDe(poltergeistId);
-      const poltPtsClass=poltPts>0?'pts-pos':poltPts<0?'pts-neg':'pts-zero';
-      const poltPtsLabel=poltPts>0?`+${poltPts}`:String(poltPts);
-      const poltCard=document.createElement('div');
-      poltCard.className='res-impostor-card';
-      poltCard.style.borderColor='#FF9800';
-      const poltStyle=getPrestigeStyle(polt.placarTotal||0);
-      poltCard.innerHTML=`
-        <img class="res-rank-bg" src="${poltStyle.img}" alt="">
-        <span class="imp-badge" style="position:relative;z-index:1;background:#FF9800">👻 Poltergeist</span>
-        <img class="res-impostor-avatar" src="${avatarImg(polt.avatarUrl)}" alt=""
-          onerror="this.onerror=null;this.src=AVATAR_PLACEHOLDER" style="position:relative;z-index:1;border-color:#FF9800">
-        <div class="res-impostor-name" style="position:relative;z-index:1;color:#FF9800">${esc(polt.nome||'(sem nome)')}${polt.id===ME.uid?' <small style="font-size:.7rem;color:rgba(255,152,0,.8)">(você)</small>':''}</div>
-        <span class="pts-badge ${poltPtsClass}" style="position:relative;z-index:1">${poltPtsLabel}pt</span>`;
-      list.appendChild(poltCard);
-    }
-  }
-
-  // ── Impostor em destaque no topo
-  const imp=ativos.find(j=>j.id===R.impostorId);
-  if(imp){
-    const impPts=ptsDe(R.impostorId);
-    const impPtsClass=impPts>0?'pts-pos':impPts<0?'pts-neg':'pts-zero';
-    const impPtsLabel=impPts>0?`+${impPts}`:String(impPts);
-    const impCard=document.createElement('div');
-    impCard.className='res-impostor-card';
-    const impStyle=getPrestigeStyle(imp.placarTotal||0);
-    impCard.innerHTML=`
-      <img class="res-rank-bg" src="${impStyle.img}" alt="">
-      <span class="imp-badge" style="position:relative;z-index:1">Impostor</span>
-      <img class="res-impostor-avatar" src="${avatarImg(imp.avatarUrl)}" alt=""
-        onerror="this.onerror=null;this.src=AVATAR_PLACEHOLDER" style="position:relative;z-index:1">
-      <div class="res-impostor-name" style="position:relative;z-index:1">${esc(imp.nome||'(sem nome)')}${imp.id===ME.uid?' <small style="font-size:.7rem;color:rgba(255,71,87,.7)">(você)</small>':''}</div>
-      <span class="pts-badge ${impPtsClass}" style="position:relative;z-index:1">${impPtsLabel}pt</span>`;
-    list.appendChild(impCard);
-  }
-
-  // ── Demais jogadores em grid de tiles
-  const outros=ativos.filter(j=>j.id!==R.impostorId);
-  if(outros.length){
-    const grid=document.createElement('div');
-    grid.className='res-players-grid';
-    outros.forEach(j=>{
-      const pts=ptsDe(j.id);
-      const ptsClass=pts>0?'pts-pos':pts<0?'pts-neg':'pts-zero';
-      const ptsLabel=pts>0?`+${pts}`:String(pts);
-      const isMe=j.id===ME.uid;
-      const tileStyle=getPrestigeStyle(j.placarTotal||0);
-      const papel=papelDe(j.id);
-      const papelLabel = papel==='poltergeist' ? '👻' : papel==='lunatico' ? '🌀' : '';
-      const tile=document.createElement('div');
-      tile.className='res-player-tile';
-      tile.innerHTML=`
-        <img class="res-rank-bg" src="${tileStyle.img}" alt="">
-        <img src="${avatarImg(j.avatarUrl)}" alt=""
-          onerror="this.onerror=null;this.src=AVATAR_PLACEHOLDER" style="position:relative;z-index:1">
-        <div class="res-player-name${isMe?' is-me':''}" style="position:relative;z-index:1">${papelLabel?papelLabel+' ':''}${esc(j.nome||'(sem nome)')}</div>
-        <span class="pts-badge ${ptsClass}" style="position:relative;z-index:1">${ptsLabel}pt</span>`;
-      grid.appendChild(tile);
-    });
-    list.appendChild(grid);
-  }
-
-  renderHistorico();
-  renderPlacar();
   $('btn-nova').style.display=ME.uid===_info.host?'':'none';
+  { const bgR=ME.uid===_info.host?'img/reveal_host.png':'img/reveal_player.png', b=$('bgres');
+    $('cena-res').classList.toggle('host',ME.uid===_info.host);
+    if(b && b.getAttribute('src')!==bgR) b.setAttribute('src',bgR); }
 
   // Som e vibração de resultado — apenas uma vez por rodada
   if(!resultadoSomTocado){
     resultadoSomTocado=true;
+    _revelaT0=performance.now();
     vibrar(VIBRA.revelar);
-    const euSouImpostor=ME.uid===R.impostorId;
-    if(euSouImpostor){
-      impostorPegou ? SFX.derrota() : SFX.vitoria();
-    } else {
-      const meuVotoObj=_votos[idKey(ME.uid)];
-      meuVotoObj?.votadoId===R.impostorId ? SFX.vitoria() : SFX.derrota();
-    }
+    SFX.revelar();
+    const rodada=_revelaT0;
+    setTimeout(()=>{ // vitória/derrota entra junto com os cards
+      if(!resultadoSomTocado || rodada!==_revelaT0 || _info?.fase!=='revealed') return;
+      if(ME.uid===R.impostorId){
+        R.impostorPegou ? SFX.derrota() : SFX.vitoria();
+      } else {
+        _votos[idKey(ME.uid)]?.votadoId===R.impostorId ? SFX.vitoria() : SFX.derrota();
+      }
+    }, REVELA_MS);
   }
-}
-
-function renderHistorico(){
-  const rodadas=Object.values(_historico).sort((a,b)=>b.rodada-a.rodada);
-  const container=$('hist-list');
-  container.innerHTML='';
-  if(!rodadas.length){
-    container.innerHTML='<div style="color:var(--sub);font-size:.78rem;text-align:center">Nenhuma rodada ainda</div>';
-    return;
-  }
-  rodadas.forEach(r=>{
-    const div=document.createElement('div');
-    div.className='hist-item'+(r.impostorPegou?' win':' lose');
-    div.innerHTML=`
-      <div class="hist-rodada">Rodada ${r.rodada}</div>
-      <div class="hist-palavra">${esc(r.palavra)} <span style="color:var(--sub);font-weight:400;font-size:.75rem">· ${esc(r.categoria)}</span></div>
-      <div class="hist-detalhe">Impostor: ${esc(r.impostorNome)} · ${r.impostorPegou?'✓ pego':'✗ escapou'}</div>`;
-    container.appendChild(div);
-  });
-}
-
-async function renderPlacar(){
-  const listaBase=participantes();
-  // Carrega placarTotal de cada jogador para mostrar prestígio real
-  await Promise.all(listaBase.map(async j=>{
-    if(j.placarTotal==null){
-      try{ j.placarTotal=(await get(`users/${j.id}/placarTotal`))||0; }catch(_){ j.placarTotal=0; }
-    }
-  }));
-  const lista=listaBase.sort((a,b)=>(b.placar||0)-(a.placar||0));
-  const container=$('placar-list');
-  container.innerHTML='';
-  if(!lista.length){
-    container.innerHTML='<div style="color:var(--sub);font-size:.78rem;text-align:center">Sem pontos ainda</div>';
-    return;
-  }
-  lista.forEach((j,i)=>{
-    const div=document.createElement('div');
-    div.className='placar-row';
-    const pts=j.placarTotal||0;
-    const avStyle=avatarTierStyle(pts);
-    const voceLabel=j.id===ME.uid?' <small style="color:var(--sub)">(você)</small>':'';
-    div.innerHTML=`
-      <span class="placar-rank${i===0?' gold':''}">${i+1}</span>
-      <img class="avatar" src="${avatarImg(j.avatarUrl)}" alt=""
-        onerror="this.onerror=null;this.src=AVATAR_PLACEHOLDER" style="width:28px;height:28px;${avStyle}">
-      <span class="placar-nome" style="flex:1">${nomeHTML(j.nome||'(sem nome)', pts)}${voceLabel}</span>
-      ${rankBoxHTML(pts)}
-      <span class="placar-pts">${j.placar||0}pt</span>`;
-    container.appendChild(div);
-  });
+  animarRevelacao();
 }
 
 // ══════════════════════════════════════════════════════
@@ -2820,52 +3161,46 @@ async function reiniciarJogo(){
 // ══════════════════════════════════════════════════════
 function abrirConfig(){
   if(_info?.host !== ME.uid) return;
-  $('toggle-poltergeist').checked = !!_config.poltergeistAtivo;
-  $('toggle-lunatico').checked    = !!_config.lunaticoAtivo;
+  renderCfgToggles();
   renderTimerSlider();
   renderCatSelect();
   $('config-overlay').style.display = 'flex';
+  const c=$('cena-config'); if(c&&c.clientHeight) c.style.setProperty('--gh',c.clientHeight+'px');
 }
 
-function fecharConfig(e){
-  if(e && e.target !== $('config-overlay')) return;
+function fecharConfig(){
   $('config-overlay').style.display = 'none';
+}
+
+function renderCfgToggles(){
+  const ok=_info?.host===ME.uid && Object.keys(_jogadores).length>=4;
+  const p=$('cfg-polt'), l=$('cfg-lun');
+  if(p) setTog(p, !!_config.poltergeistAtivo, ok);
+  if(l) setTog(l, !!_config.lunaticoAtivo, ok);
+  $('cfg-polt-box')?.setAttribute('aria-pressed',String(!!_config.poltergeistAtivo));
+  $('cfg-lun-box')?.setAttribute('aria-pressed',String(!!_config.lunaticoAtivo));
 }
 
 async function salvarConfig(){
   if(_info?.host !== ME.uid) return;
   const novoConfig = {
-    poltergeistAtivo: $('toggle-poltergeist').checked,
-    lunaticoAtivo:    $('toggle-lunatico').checked,
+    poltergeistAtivo: !!_config.poltergeistAtivo,
+    lunaticoAtivo:    !!_config.lunaticoAtivo,
     timerMinutos:     Number(_config.timerMinutos)||0,
     categorias:       Array.isArray(_config.categorias) ? _config.categorias : [],
   };
   await set(`salas/${SALA}/config`, novoConfig);
 }
 
-// ── Slider de quadradinhos do cronômetro (1 a 10 min, 0 = desativado) ──
+// ── Slider do cronômetro (0 a 10 min, 0 = desativado): arrastar ou tocar ──
 function renderTimerSlider(){
-  const row=$('timer-slider-row');
-  if(!row) return;
-  row.innerHTML='';
-  const valor=Number(_config.timerMinutos)||0;
-  for(let i=1;i<=10;i++){
-    const sq=document.createElement('div');
-    sq.className='timer-sq'+(i<=valor?' on':'');
-    sq.title=`${i} min`;
-    sq.onclick=()=>selecionarTimer(i);
-    row.appendChild(sq);
+  const v=Number(_config.timerMinutos)||0;
+  const sl=$('cfg-slider');
+  if(sl){
+    if(!sl.children.length){ for(let i=0;i<10;i++){ const c=document.createElement('div'); c.className='px'; sl.appendChild(c); } }
+    [...sl.children].forEach((c,i)=>c.classList.toggle('on', i<v));
   }
   atualizarTimerLabel();
-}
-
-function selecionarTimer(minutos){
-  if(_info?.host !== ME.uid) return;
-  const atual=Number(_config.timerMinutos)||0;
-  // clicar no quadrado que já é o valor atual desativa o cronômetro
-  _config.timerMinutos = (atual===minutos) ? 0 : minutos;
-  renderTimerSlider();
-  salvarConfig();
 }
 
 function atualizarTimerLabel(){
@@ -2875,16 +3210,27 @@ function atualizarTimerLabel(){
   label.textContent = valor>0 ? `${valor} min` : 'Desativado';
 }
 
+(function(){
+  const el=document.getElementById('cfg-slider'); if(!el) return;
+  let drag=false;
+  const val=e=>{ const r=el.getBoundingClientRect(); return Math.max(0,Math.min(10,Math.round((e.clientX-r.left)/r.width*10))); };
+  const aplicar=v=>{ _config.timerMinutos=v; renderTimerSlider(); };
+  el.addEventListener('pointerdown',e=>{ if(_info?.host!==ME.uid) return; drag=true; try{el.setPointerCapture(e.pointerId);}catch(_){} aplicar(val(e)); });
+  el.addEventListener('pointermove',e=>{ if(drag) aplicar(val(e)); });
+  const fim=()=>{ if(!drag) return; drag=false; salvarConfig(); };
+  el.addEventListener('pointerup',fim); el.addEventListener('pointercancel',fim);
+})();
+
 // ── Seleção de categorias ──
 async function renderCatSelect(){
   const list=$('cat-select-list');
   if(!list) return;
-  list.innerHTML='<div style="color:var(--sub);font-size:.8rem;text-align:center;padding:8px">carregando categorias…</div>';
+  list.innerHTML='<div class="cfg-msg">carregando categorias…</div>';
   let cats={};
   try{ cats=await carregarPalavras(); }catch(_){ cats={}; }
   const nomes=Object.keys(cats);
   if(!nomes.length){
-    list.innerHTML='<div style="color:var(--sub);font-size:.8rem;text-align:center;padding:8px">nenhuma categoria encontrada</div>';
+    list.innerHTML='<div class="cfg-msg">nenhuma categoria encontrada</div>';
     return;
   }
   // Se a config ainda não tem categorias (sala nova ou nunca configurada), todas começam marcadas
@@ -2893,11 +3239,14 @@ async function renderCatSelect(){
   }
   list.innerHTML='';
   nomes.forEach(nome=>{
-    const marcado=_config.categorias.includes(nome);
-    const row=document.createElement('label');
-    row.className='cat-select-row';
-    row.innerHTML=`<input type="checkbox" ${marcado?'checked':''}> <span>${esc(nome)}</span>`;
-    row.querySelector('input').onchange=(e)=>toggleCategoria(nome, e.target.checked);
+    const row=document.createElement('button');
+    row.type='button';
+    row.className='cfg-cat'+(_config.categorias.includes(nome)?' sel':'');
+    row.textContent=nome;
+    row.onclick=()=>{
+      toggleCategoria(nome, !_config.categorias.includes(nome));
+      row.classList.toggle('sel', _config.categorias.includes(nome));
+    };
     list.appendChild(row);
   });
 }
@@ -2908,8 +3257,7 @@ function toggleCategoria(nome, marcado){
   if(marcado) set_.add(nome); else set_.delete(nome);
   // Nunca permite ficar com zero categorias selecionadas — pelo menos uma precisa estar ativa
   if(set_.size===0){
-    renderCatSelect(); // reverte visualmente
-    return;
+    return; // mantém ao menos uma marcada
   }
   _config.categorias=[...set_];
   salvarConfig();
@@ -2955,7 +3303,6 @@ async function votar(votadoId, votadoNome){
 async function revelarImpostor(auto){
   if(!SALA) return;
   if(!auto && _info.host!==ME.uid) return alert('Só o host pode revelar.');
-  SFX.revelar();
   try{ await chamar('revelar',{sala:SALA}); }
   catch(e){ if(auto) console.warn('Revelação automática falhou:',e.message); else alert(msgErro(e)); }
 }
@@ -3004,6 +3351,7 @@ async function abrirStatsModal(uid, e){
   body.innerHTML='<div style="color:var(--sub);text-align:center;padding:24px 0">carregando…</div>';
 
   let jogData=_jogadores[idKey(uid)]||_snapshot[idKey(uid)]||{};
+  porFoto($('stats-modal-avatar'),jogData.avatarUrl,jogData.nome);
   const [stats,badges,badgeExibidoRaw,profRaw]=await Promise.all([
     get(`users/${uid}/stats`).then(s=>s||{}),
     get(`users/${uid}/badges`).then(b=>b||{}),
@@ -3016,7 +3364,7 @@ async function abrirStatsModal(uid, e){
   const placarTotal=jogData.placarTotal||profRaw.placarTotal||0;
 
   const rankStyle=getPrestigeStyle(placarTotal);
-  document.getElementById('stats-modal-avatar').src=avatarImg(avatarUrl);
+  porFoto(document.getElementById('stats-modal-avatar'),avatarUrl,nome);
   document.getElementById('stats-modal-name').textContent=nome||'(sem nome)';
   document.getElementById('stats-modal-rank').textContent=`${rankStyle.title} · ${placarTotal}pt`;
 
@@ -3135,22 +3483,20 @@ function renderBadgesModal(){
   $('badges-modal-counter').textContent=`${earned.length} de ${BADGES.length} desbloqueados`;
   $('badges-modal-progress').style.width=(BADGES.length?earned.length/BADGES.length*100:0)+'%';
   const item=(b,ok)=>`
-    <div class="badge-item ${ok?'earned selectable':'not-earned'}${ok&&exibido===b.emoji?' selected':''}" data-id="${b.id}" data-emoji="${b.emoji}">
-      <div class="badge-item-emoji">${b.emoji}</div>
-      <div class="badge-item-text">
-        <div class="badge-item-name">${b.nome}</div>
-        <div class="badge-item-desc">${b.desc}</div>
-      </div>
-    </div>`;
+    <button type="button" class="achv ${ok?'earned selectable':'not-earned'}${ok&&exibido===b.emoji?' selected':''}" data-id="${b.id}" data-emoji="${b.emoji}"${ok?'':' tabindex="-1"'}>
+      <span class="achv-emoji">${b.emoji}</span>
+      <span class="achv-info"><span class="achv-nome">${b.nome}</span><span class="achv-desc">${b.desc}</span></span>
+      <span class="achv-tag">EXIBIDO</span>
+    </button>`;
   grid.innerHTML=earned.map(b=>item(b,true)).join('')+locked.map(b=>item(b,false)).join('');
-  grid.querySelectorAll('.badge-item.selectable').forEach(el=>{
+  grid.querySelectorAll('.achv.selectable').forEach(el=>{
     el.addEventListener('click',async()=>{
       const emoji=el.dataset.emoji;
       const newEmoji=_badgeSetup.exibido===emoji?'':emoji;
       _badgeSetup.exibido=newEmoji;
       await upd(`users/${ME.uid}`,{badgeExibido:newEmoji});
       if(SALA) await upd(`salas/${SALA}/jogadores/${idKey(ME.uid)}`,{badgeExibido:newEmoji});
-      grid.querySelectorAll('.badge-item.selectable').forEach(e2=>e2.classList.toggle('selected',e2.dataset.emoji===newEmoji&&newEmoji!==''));
+      grid.querySelectorAll('.achv.selectable').forEach(e2=>e2.classList.toggle('selected',e2.dataset.emoji===newEmoji&&newEmoji!==''));
       // Atualiza botão também
       if(newEmoji){
         const badgeDef=BADGES.find(b=>b.emoji===newEmoji);
@@ -3170,9 +3516,17 @@ function abrirBadgesModal(){
   renderBadgesModal();
   $('badges-modal').classList.add('open');
 }
-function fecharBadgesModal(e){
-  if(e&&e.target!==$('badges-modal')) return;
+function fecharBadgesModal(){
   $('badges-modal').classList.remove('open');
+}
+// Clicar fora da caixa de conquistas (caixa2) fecha e volta ao perfil
+const CONQ_CAIXA={l:13.99,t:18.81,w:72.03,h:75.67}; // % da imagem bg_conquistas
+function cliqueConquistas(e){
+  const cena=$('cena-conq'); if(!cena) return;
+  const r=cena.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width*100, y=(e.clientY-r.top)/r.height*100;
+  const dentro=x>=CONQ_CAIXA.l&&x<=CONQ_CAIXA.l+CONQ_CAIXA.w&&y>=CONQ_CAIXA.t&&y<=CONQ_CAIXA.t+CONQ_CAIXA.h;
+  if(!dentro) fecharBadgesModal();
 }
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape') $('badges-modal')?.classList.remove('open');
@@ -3202,7 +3556,7 @@ async function sairDaSala(){
   _config={ poltergeistAtivo: false, lunaticoAtivo: false };
   qWordShown=false;
   localStorage.removeItem('_imp_sala');
-  $('inp-codigo').value='';
+  try{ $('inp-codigo').value=(localStorage.getItem('_imp_ultima_sala')||'').toUpperCase(); }catch(_){ $('inp-codigo').value=''; }
   mostrarSetup();
 }
 
@@ -3232,19 +3586,189 @@ window.addEventListener('load', async()=>{
   // loader esconde quando auth.onAuthStateChanged resolver
 });
 
-// Ajusta padding-top do .wrap ao tamanho real do header
+// ══════════════════════════════════════════════════════
+//  TELA DE PERFIL (bgperfil + hotspots)
+// ══════════════════════════════════════════════════════
 (function(){
-  function ajustarHeader(){
-    const h = document.getElementById('site-header');
-    const w = document.querySelector('.wrap');
-    if(h && w){ w.style.paddingTop = h.offsetHeight + 'px'; }
+  const cena=document.getElementById('cena-perfil');
+  const img=document.getElementById('bgperfil');
+  const toast=document.getElementById('perfil-toast');
+  if(!cena||!img||!toast) return;
+
+  // proporção da imagem → a cena sempre cabe inteira na tela
+  function ratio(){ if(img.naturalWidth) cena.style.setProperty('--arn', img.naturalWidth/img.naturalHeight); if(cena.clientHeight) cena.style.setProperty('--gh', cena.clientHeight+'px'); }
+  img.addEventListener('load', ratio); window.addEventListener('resize', ratio); ratio();
+
+  // fonte dos campos acompanha a altura de cada caixa
+  function encaixar(el){
+    el.style.fontSize='';
+    const base=parseFloat(getComputedStyle(el).fontSize); let fs=base;
+    while(el.scrollWidth>el.clientWidth && fs>base*0.5){ fs-=0.5; el.style.fontSize=fs+'px'; }
   }
-  window.addEventListener('load', ajustarHeader);
-  window.addEventListener('resize', ajustarHeader);
-  // Tenta logo cedo também
-  document.addEventListener('DOMContentLoaded', ajustarHeader);
+  function ajustarCampos(){
+    cena.querySelectorAll('.hs').forEach(el=>{
+      const h=el.clientHeight; if(!h) return;
+      el.style.setProperty('--h',h+'px');
+      if(el.tagName==='INPUT') el.style.fontSize=(h*0.72)+'px';
+    });
+    cena.querySelectorAll('.hs-txt,.cq-nome').forEach(encaixar);
+  }
+  if('ResizeObserver' in window) new ResizeObserver(ajustarCampos).observe(cena);
+  window.addEventListener('resize', ajustarCampos);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ajustarCampos);
+
+  // refaz o encaixe quando o texto muda
+  ['setup-nome-display','setup-email-display','rankatual','pontostotais','pontosparaproximaclasse'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) new MutationObserver(()=>encaixar(el)).observe(el,{childList:true,characterData:true,subtree:true});
+  });
+  const cqn=document.getElementById('setup-badge-current-name');
+  if(cqn) new MutationObserver(()=>encaixar(cqn)).observe(cqn,{childList:true,characterData:true,subtree:true});
+
+  // Enter no nome = salvar
+  document.getElementById('inp-displayname').addEventListener('keydown',e=>{ if(e.key==='Enter') salvarNome(); });
+
+  // espelha as mensagens dos status antigos (ocultos) num aviso visível
+  let tt;
+  function mostrar(el){
+    const t=el.textContent.trim(); if(!t) return;
+    toast.textContent=t;
+    toast.className=el.id==='avatar-status'?'show':'show '+(el.classList.contains('ok')?'ok':'err');
+    clearTimeout(tt); tt=setTimeout(()=>{ toast.className=''; },3500);
+  }
+  ['st-nome','st-setup','avatar-status'].forEach(id=>{
+    const el=document.getElementById(id); if(!el) return;
+    new MutationObserver(()=>mostrar(el)).observe(el,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class']});
+  });
 })();
 
+// ══════════════════════════════════════════════════════
+//  TELA DE CONQUISTAS (achievementsbg + botões)
+// ══════════════════════════════════════════════════════
+(function(){
+  const cena=document.getElementById('cena-conq'), img=document.getElementById('bgconq');
+  if(!cena||!img) return;
+  function alt(){ if(cena.clientHeight) cena.style.setProperty('--ch',cena.clientHeight+'px'); }
+  function ratio(){ if(img.naturalWidth) cena.style.setProperty('--arn',img.naturalWidth/img.naturalHeight); alt(); }
+  img.addEventListener('load',ratio); ratio();
+  if('ResizeObserver' in window) new ResizeObserver(alt).observe(cena);
+  window.addEventListener('resize',alt);
+})();
+
+// ══════════════════════════════════════════════════════
+//  TELA DE CONFIGURAÇÕES (bgconfig)
+// ══════════════════════════════════════════════════════
+(function(){
+  ['img/btn_marcar.png','img/box_categoria.png'].forEach(f=>{ new Image().src=f; });
+  const cena=document.getElementById('cena-config'), img=document.getElementById('bgconfig');
+  if(!cena||!img) return;
+  function alt(){ if(cena.clientHeight) cena.style.setProperty('--gh',cena.clientHeight+'px'); }
+  function ratio(){ if(img.naturalWidth) cena.style.setProperty('--arn',img.naturalWidth/img.naturalHeight); alt(); }
+  img.addEventListener('load',ratio); ratio();
+  if('ResizeObserver' in window) new ResizeObserver(alt).observe(cena);
+  window.addEventListener('resize',alt);
+})();
+
+// ══════════════════════════════════════════════════════
+//  TELA DE LOBBY (basepapeisconfig + lista + toggles)
+// ══════════════════════════════════════════════════════
+(function(){
+  ['img/papel_poltergeist_on.png','img/papel_lunatico_on.png','img/frame_foto.png','img/lobby_host.png','img/lobby_player.png'].forEach(f=>{ new Image().src=encodeURI(f); });
+  const cena=document.getElementById('cena-lobby'), img=document.getElementById('bglobby');
+  if(!cena||!img) return;
+  function alt(){ if(cena.clientHeight) cena.style.setProperty('--gh',cena.clientHeight+'px'); }
+  function ratio(){ if(img.naturalWidth) cena.style.setProperty('--arn',img.naturalWidth/img.naturalHeight); alt(); }
+  img.addEventListener('load',ratio); ratio();
+  if('ResizeObserver' in window) new ResizeObserver(alt).observe(cena);
+  window.addEventListener('resize',alt);
+})();
+
+// ══════════════════════════════════════════════════════
+//  TELA DE GAMEPLAY (bggameplay + cards)
+// ══════════════════════════════════════════════════════
+(function(){
+  ['img/LightVote_on.png','img/LightVote_off.png','img/luz_voto_on.png','img/luz_voto_off.png','img/bg_gameplay.png','img/bg_player_gameplay.png'].forEach(f=>{ new Image().src=f; });
+  const cena=document.getElementById('cena-game'), img=document.getElementById('bggame');
+  if(!cena||!img) return;
+  function alt(){ if(cena.clientHeight) cena.style.setProperty('--gh',cena.clientHeight+'px'); }
+  function ratio(){ if(img.naturalWidth) cena.style.setProperty('--arn',img.naturalWidth/img.naturalHeight); alt(); }
+  img.addEventListener('load',ratio); ratio();
+  if('ResizeObserver' in window) new ResizeObserver(alt).observe(cena);
+  window.addEventListener('resize',alt);
+})();
+
+// ══════════════════════════════════════════════════════
+//  TELA DE RESULTADO (bg_revelar + faixa de jogadores + histórico/placar)
+// ══════════════════════════════════════════════════════
+(function(){
+  const cena=document.getElementById('cena-res'), img=document.getElementById('bgres');
+  if(!cena||!img) return;
+  function alt(){ if(cena.clientHeight) cena.style.setProperty('--gh',cena.clientHeight+'px'); }
+  function ratio(){ if(img.naturalWidth) cena.style.setProperty('--arn',img.naturalWidth/img.naturalHeight); alt(); }
+  img.addEventListener('load',ratio); ratio();
+  if('ResizeObserver' in window) new ResizeObserver(alt).observe(cena);
+  window.addEventListener('resize',alt);
+})();
+
+// ── letreiro do topo do lobby: se o texto não cabe, corre em loop (esq. ← dir.) ──
+(function(){
+  const box=document.getElementById('lb-top'), el=document.getElementById('lobby-code');
+  if(!box||!el) return;
+  const mq=document.createElement('span'); mq.className='lb-mq'; el.parentNode.insertBefore(mq,el); mq.appendChild(el);
+  let busy=false;
+  function ajustar(){
+    if(busy) return; busy=true;
+    const txt=el.textContent;
+    mq.querySelectorAll('.lb-copia').forEach(c=>c.remove()); mq.classList.remove('run'); mq.style.removeProperty('--mq-dist');
+    // corre sempre (sentido de leitura), repetindo o texto até preencher a caixa
+    if(txt && box.clientWidth){
+      mq.classList.add('run');
+      const copia=()=>{ const c=document.createElement('span'); c.className='lb-code lb-copia'; c.setAttribute('aria-hidden','true'); c.textContent=txt; mq.appendChild(c); return c; };
+      const dist=copia().offsetWidth;
+      if(dist){
+        for(let i=Math.ceil(box.clientWidth/dist); i>0; i--) copia();
+        mq.style.setProperty('--mq-dist',-dist+'px'); mq.style.setProperty('--mq-dur',Math.max(4,dist/40)+'s');
+      }
+    }
+    busy=false;
+  }
+  new MutationObserver(ajustar).observe(el,{childList:true,characterData:true,subtree:true});
+  if('ResizeObserver' in window) new ResizeObserver(ajustar).observe(box);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ajustar);
+  ajustar();
+})();
+
+// ── letreiro genérico: títulos e nomes que não cabem correm da direita p/ a esquerda ──
+(function(){
+  const SEL=['.tela-titulo','#cfg-title','#pf-t-perfil','#pf-t-rank','#pf-t-sala','#q-nome','#res-nome','.gcard .gn-txt','.gcard .grank','.res-slot-nome','.placar-nome','.cfg-cat','#q-word-cat','#q-word-sub','#cfg-crono','#st-lobby'].join(',');
+  function fit(el){
+    let inner=(el.childNodes.length===1&&el.firstElementChild&&el.firstElementChild.classList.contains('mq-in'))?el.firstElementChild:null;
+    if(!inner){
+      if(!el.firstChild) return;
+      inner=document.createElement('span'); inner.className='mq-in';
+      const o=document.createElement('span'); while(el.firstChild) o.appendChild(el.firstChild);
+      inner.appendChild(o); el.appendChild(inner);
+    }
+    const o=inner.firstElementChild, w=el.clientWidth, fs=parseFloat(getComputedStyle(el).fontSize)||12;
+    const key=o.textContent+'|'+w+'|'+fs;
+    if(inner._k===key) return; inner._k=key;
+    inner.classList.remove('run'); inner.querySelectorAll('.mq-c').forEach(c=>c.remove()); inner.style.removeProperty('--mq-dist');
+    if(!w) return;
+    const ow=o.getBoundingClientRect().width;
+    if(ow>w+1){
+      const c=o.cloneNode(true); c.className='mq-c'; c.setAttribute('aria-hidden','true'); inner.appendChild(c);
+      const dist=ow+fs*3;
+      inner.style.setProperty('--mq-dist',-dist+'px'); inner.style.setProperty('--mq-dur',Math.max(4,dist/40)+'s'); inner.classList.add('run');
+    }
+  }
+  let agendado=false;
+  function varrer(){ agendado=false; document.querySelectorAll(SEL).forEach(fit); }
+  function agendar(){ if(!agendado){ agendado=true; requestAnimationFrame(varrer); } }
+  new MutationObserver(agendar).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','style','src']});
+  window.addEventListener('resize',agendar);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(agendar);
+  agendar();
+})();
 </script>
 </body>
 </html>
