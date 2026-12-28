@@ -1157,6 +1157,8 @@ button::-moz-focus-inner{border:0}
 /* overlay da cena: acima da lista, abaixo de títulos e botões */
 .ov-cena{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;user-select:none;-webkit-user-drag:none}
 #cena-res .hs:not(#res-lista){z-index:3}
+/* botão aguardando o servidor: só acende, sem mudar posição */
+.gbtn.esperando,#cena-lobby .gbtn.esperando,#cena-game .gbtn.esperando,#cena-res .gbtn.esperando{background-color:rgba(255,255,255,.22);pointer-events:none}
 </style>
 <script>
 // Pré-carrega e decodifica todas as imagens do jogo assim que a página abre
@@ -1392,7 +1394,7 @@ window._imgCache = [
       <div id="lb-top"><span class="lb-code" id="lobby-code">—</span></div>
       <div id="lobby-title" class="tela-titulo">Lobby</div>
       <button id="btn-config" class="gbtn" onclick="abrirConfig()" style="display:none" aria-label="Configurações"></button>
-      <button id="btn-sortear" class="gbtn" onclick="sortear()" style="display:none" aria-label="Sortear"></button>
+      <button id="btn-sortear" class="gbtn" onclick="comEspera('btn-sortear',sortear)" style="display:none" aria-label="Sortear"></button>
       <div id="lb-lista"><div id="lobby-players"></div></div>
       <div class="status err" id="st-lobby"></div>
       <button id="btn-sair-l" class="gbtn" onclick="sairDaSala()" aria-label="Sair da sala"></button>
@@ -1409,10 +1411,10 @@ window._imgCache = [
       <div id="q-timer" class="q-timer" style="display:none"></div>
       <div id="q-nome" class="tela-titulo"></div>
       <div id="q-votacao-card"><div class="vote-grid" id="q-vote-grid"></div></div>
-      <button id="btn-cancelar-q" class="gbtn" onclick="cancelarJogo()" style="display:none" aria-label="Cancelar"></button>
-      <button id="btn-revelar-q" class="gbtn" onclick="revelarImpostor()" style="display:none" aria-label="Revelar"></button>
+      <button id="btn-cancelar-q" class="gbtn" onclick="comEspera('btn-cancelar-q',cancelarJogo)" style="display:none" aria-label="Cancelar"></button>
+      <button id="btn-revelar-q" class="gbtn" onclick="comEspera('btn-revelar-q',()=>revelarImpostor())" style="display:none" aria-label="Revelar"></button>
       <button id="btn-sair-q" class="gbtn" onclick="sairDaSala()" aria-label="Sair da sala"></button>
-      <button id="btn-reiniciar-q" class="gbtn" onclick="reiniciarJogo()" style="display:none" aria-label="Reiniciar"></button>
+      <button id="btn-reiniciar-q" class="gbtn" onclick="comEspera('btn-reiniciar-q',reiniciarJogo)" style="display:none" aria-label="Reiniciar"></button>
       <div id="q-word-box">
         <span id="q-word-cat">—</span>
         <span id="q-word-el" class="word-hidden">● ● ●</span>
@@ -1432,7 +1434,7 @@ window._imgCache = [
       <div id="res-titulo" class="hs"></div>
       <div id="res-lista" class="hs" role="list" aria-label="Jogadores" tabindex="0"></div>
       <button id="btn-sair-res" class="gbtn" onclick="sairDaSala()" aria-label="Sair da sala"></button>
-      <button id="btn-nova" class="gbtn" onclick="novaRodada()" style="display:none" aria-label="Nova rodada"></button>
+      <button id="btn-nova" class="gbtn" onclick="comEspera('btn-nova',novaRodada)" style="display:none" aria-label="Nova rodada"></button>
     </div>
   </div>
 
@@ -1476,6 +1478,24 @@ const storage = firebase.storage();
 const functions = firebase.functions();
 // Sorteio, apuração e nova rodada rodam no servidor (Cloud Functions).
 const chamar = (nome,dados) => functions.httpsCallable(nome)(dados).then(r=>r.data);
+
+// Acorda a função antes do clique (no máximo 1 vez a cada 5 min por função).
+const _aquecido={};
+function aquecer(...nomes){
+  nomes.forEach(n=>{
+    if(Date.now()-(_aquecido[n]||0)<300000) return;
+    _aquecido[n]=Date.now();
+    chamar(n,{sala:SALA,aquecer:true}).catch(()=>{ _aquecido[n]=0; });
+  });
+}
+// Feedback imediato no toque e bloqueio de clique repetido.
+const _esperando=new Set();
+async function comEspera(id,fn){
+  if(_esperando.has(id)) return;
+  _esperando.add(id); $(id).classList.add('esperando');
+  try{ return await fn(); }
+  finally{ _esperando.delete(id); $(id).classList.remove('esperando'); }
+}
 
 // ══════════════════════════════════════════════════════
 //  DEVLOG SWITCH — mude para true para ativar
@@ -2713,6 +2733,11 @@ function onVotosChanged(votos){
 function renderFase(){
   if(!_info) return;
   const fase=_info.fase;
+  if(SALA && _info.host===ME?.uid){
+    if(fase==='lobby') aquecer('sortear');
+    else if(fase==='questioning') aquecer('revelar');
+    else if(fase==='revealed') aquecer('novaRodada');
+  }
   if(fase==='lobby')          renderLobby();
   else if(fase==='questioning') renderQuestioning();
   else if(fase==='revealed')    renderResultado();
