@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Monster Among</title>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://impostor-d4711-default-rtdb.firebaseio.com">
+<link rel="preconnect" href="https://www.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -1243,9 +1246,9 @@ button::-moz-focus-inner{border:0}
 <!-- ══ CONQUISTAS (achievementsbg + achievementbutton) ══ -->
 <div id="badges-modal" class="modal-overlay" onclick="cliqueConquistas(event)">
   <div id="cena-conq">
-    <img id="bgconq" src="img/bg_conquistas.png" alt="Conquistas" draggable="false">
+    <img id="bgconq" loading="lazy" src="img/bg_conquistas.png" alt="Conquistas" draggable="false">
     <div id="achievementdiv"><div id="setup-badge-grid" class="achv-lista"></div></div>
-    <img id="overlayconq" src="img/overlay_cena.png" alt="" draggable="false">
+    <img id="overlayconq" loading="lazy" src="img/overlay_cena.png" alt="" draggable="false">
     <div id="cq-titulo" class="tela-titulo">Conquistas</div>
     <span id="badges-modal-counter" hidden></span><i id="badges-modal-progress" hidden></i>
   </div>
@@ -1254,12 +1257,12 @@ button::-moz-focus-inner{border:0}
 
 <div id="config-overlay" style="display:none">
   <div id="cena-config">
-    <img id="bgconfig" src="img/lobby_config.png" alt="" draggable="false">
+    <img id="bgconfig" loading="lazy" src="img/lobby_config.png" alt="" draggable="false">
     <div id="cfg-title" class="cfg-t">Configurações</div>
     <button type="button" id="cfg-polt-box" class="cfg-box" onclick="toggleModo('poltergeistAtivo')" aria-pressed="false" aria-label="Ativar Poltergeist"></button>
-    <img id="cfg-polt" class="lb-tog" src="img/papel_poltergeist_on.png" data-on="img/papel_poltergeist_on.png" data-off="img/papel_poltergeist_off.png" alt="Poltergeist" draggable="false">
+    <img id="cfg-polt" loading="lazy" class="lb-tog" src="img/papel_poltergeist_on.png" data-on="img/papel_poltergeist_on.png" data-off="img/papel_poltergeist_off.png" alt="Poltergeist" draggable="false">
     <button type="button" id="cfg-lun-box" class="cfg-box" onclick="toggleModo('lunaticoAtivo')" aria-pressed="false" aria-label="Ativar Lunático"></button>
-    <img id="cfg-lun" class="lb-tog" src="img/papel_lunatico_on.png" data-on="img/papel_lunatico_on.png" data-off="img/papel_lunatico_off.png" alt="Lunático" draggable="false">
+    <img id="cfg-lun" loading="lazy" class="lb-tog" src="img/papel_lunatico_on.png" data-on="img/papel_lunatico_on.png" data-off="img/papel_lunatico_off.png" alt="Lunático" draggable="false">
     <div id="cfg-crono" class="cfg-t"><b>Cronômetro</b><small> · revela ao zerar</small></div>
     <div id="timer-value-label" class="cfg-t">Desativado</div>
     <div id="cfg-slider"></div>
@@ -1276,42 +1279,13 @@ button::-moz-focus-inner{border:0}
 
 <div class="wrap">
   <!-- ══ AUTH ══ -->
-  <div id="s-auth" class="screen">
-    <div class="card">
-      <div class="auth-tabs">
-        <button class="auth-tab active" onclick="switchAuthTab('login')">Entrar</button>
-        <button class="auth-tab" onclick="switchAuthTab('cadastro')">Cadastrar</button>
-      </div>
-      <!-- Login -->
-      <div id="auth-login">
-        <button class="btn btn-google" onclick="loginGoogle()" style="margin-bottom:14px">
+  <div id="s-auth" class="screen" style="justify-content:center">
+    <div class="logo">A Monster <span>Among</span></div>
+    <div class="card" style="margin-top:16px">
+      <button class="btn btn-google" onclick="loginGoogle()">
           <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.706A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.706V4.962H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.038l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.962L3.964 7.294C4.672 5.163 6.656 3.58 9 3.58z"/></svg>
           Entrar com Google
         </button>
-        <div class="divider">ou</div>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
-          <input id="li-email" type="email" placeholder="E-mail" autocomplete="email">
-          <input id="li-senha" type="password" placeholder="Senha" autocomplete="current-password">
-          <button class="btn btn-primary" onclick="loginEmail()">Entrar</button>
-          <div style="text-align:center">
-            <button class="link-btn" onclick="esqueciSenha()">Esqueci minha senha</button>
-          </div>
-        </div>
-      </div>
-      <!-- Cadastro -->
-      <div id="auth-cadastro" style="display:none">
-        <button class="btn btn-google" onclick="loginGoogle()" style="margin-bottom:14px">
-          <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.706A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.706V4.962H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.038l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.962L3.964 7.294C4.672 5.163 6.656 3.58 9 3.58z"/></svg>
-          Cadastrar com Google
-        </button>
-        <div class="divider">ou</div>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
-          <input id="ca-nome" type="text" placeholder="Nome de exibição" maxlength="20" autocomplete="nickname">
-          <input id="ca-email" type="email" placeholder="E-mail" autocomplete="email">
-          <input id="ca-senha" type="password" placeholder="Senha (mín. 6 caracteres)" autocomplete="new-password">
-          <button class="btn btn-primary" onclick="cadastrar()">Criar conta</button>
-        </div>
-      </div>
       <div class="status err" id="st-auth" style="margin-top:8px"></div>
     </div>
     <div class="words-info" id="words-status"></div>
@@ -1388,8 +1362,8 @@ button::-moz-focus-inner{border:0}
   <!-- ══ LOBBY ══ -->
   <div id="s-lobby" class="screen">
     <div id="cena-lobby">
-      <img id="bglobby" src="img/lobby_player.png" alt="" draggable="false">
-      <img class="ov-cena" src="img/overlay_cena.png" alt="" draggable="false">
+      <img id="bglobby" loading="lazy" src="img/lobby_player.png" alt="" draggable="false">
+      <img loading="lazy" class="ov-cena" src="img/overlay_cena.png" alt="" draggable="false">
       <!-- provisório: código da sala (definir posição final) -->
       <!-- provisório: código da sala (definir posição final) -->
       <div id="lb-top"><span class="lb-code" id="lobby-code">—</span></div>
@@ -1399,16 +1373,16 @@ button::-moz-focus-inner{border:0}
       <div id="lb-lista"><div id="lobby-players"></div></div>
       <div class="status err" id="st-lobby"></div>
       <button id="btn-sair-l" class="gbtn" onclick="sairDaSala()" aria-label="Sair da sala"></button>
-      <img id="lb-polt" class="lb-tog" src="img/papel_poltergeist_on.png" data-on="img/papel_poltergeist_on.png" data-off="img/papel_poltergeist_off.png" alt="Poltergeist" draggable="false" onclick="toggleModo('poltergeistAtivo')">
-      <img id="lb-lun" class="lb-tog" src="img/papel_lunatico_on.png" data-on="img/papel_lunatico_on.png" data-off="img/papel_lunatico_off.png" alt="Lunático" draggable="false" onclick="toggleModo('lunaticoAtivo')">
+      <img id="lb-polt" loading="lazy" class="lb-tog" src="img/papel_poltergeist_on.png" data-on="img/papel_poltergeist_on.png" data-off="img/papel_poltergeist_off.png" alt="Poltergeist" draggable="false" onclick="toggleModo('poltergeistAtivo')">
+      <img id="lb-lun" loading="lazy" class="lb-tog" src="img/papel_lunatico_on.png" data-on="img/papel_lunatico_on.png" data-off="img/papel_lunatico_off.png" alt="Lunático" draggable="false" onclick="toggleModo('lunaticoAtivo')">
     </div>
   </div>
 
   <!-- ══ QUESTIONING ══ -->
   <div id="s-questioning" class="screen">
     <div id="cena-game">
-      <img id="bggame" src="img/bg_gameplay.png" alt="" draggable="false">
-      <img id="overlaygame" src="img/overlay_cena.png" alt="" draggable="false">
+      <img id="bggame" loading="lazy" src="img/bg_gameplay.png" alt="" draggable="false">
+      <img id="overlaygame" loading="lazy" src="img/overlay_cena.png" alt="" draggable="false">
       <div id="q-timer" class="q-timer" style="display:none"></div>
       <div id="q-nome" class="tela-titulo"></div>
       <div id="q-votacao-card"><div class="vote-grid" id="q-vote-grid"></div></div>
@@ -1429,8 +1403,8 @@ button::-moz-focus-inner{border:0}
   <!-- ══ RESULTADO (imagem de fundo + hotspots) ══ -->
   <div id="s-resultado" class="screen">
     <div id="cena-res">
-      <img id="bgres" src="img/reveal_player.png" alt="" draggable="false">
-      <img class="ov-cena" src="img/overlay_cena.png" alt="" draggable="false">
+      <img id="bgres" loading="lazy" src="img/reveal_player.png" alt="" draggable="false">
+      <img loading="lazy" class="ov-cena" src="img/overlay_cena.png" alt="" draggable="false">
       <!-- provisório: posição do título com a palavra (ajuste no editor) -->
       <div id="res-titulo" class="hs"></div>
       <div id="res-lista" class="hs" role="list" aria-label="Jogadores" tabindex="0"></div>
@@ -1453,11 +1427,11 @@ button::-moz-focus-inner{border:0}
 </div>
 
 <!-- Firebase SDKs -->
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-functions-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js" crossorigin="anonymous"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js" crossorigin="anonymous"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js" crossorigin="anonymous"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js" crossorigin="anonymous"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-functions-compat.js" crossorigin="anonymous"></script>
 
 <script>
 // ══════════════════════════════════════════════════════
@@ -1880,7 +1854,7 @@ function avatarTierStyle(pts){
 
 // Rank na tela de perfil (textos + barra por baixo da arte)
 const PERFIL_BG=['','zombie','lobisomem','vampire','meta','alien'];
-['zombie','lobisomem','vampire','meta','alien'].forEach(n=>{ new Image().src='img/pf_'+n+'.png'; });
+addEventListener('load',()=>{ ['zombie','lobisomem','vampire','meta','alien'].forEach(n=>{ new Image().src='img/pf_'+n+'.png'; }); });
 function renderRankPerfil(pts){
   const s=getPrestigeStyle(pts||0), c=s.color;
   const bg=$('bgperfil'), src='img/pf_'+PERFIL_BG[s.tier]+'.png';
@@ -1934,13 +1908,6 @@ function switchTab(tab){
   document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===(tab==='hist'?0:1)));
   document.querySelectorAll('.tab-content').forEach((t,i)=>t.classList.toggle('active',i===(tab==='hist'?0:1)));
 }
-function switchAuthTab(tab){
-  document.querySelectorAll('.auth-tab').forEach((t,i)=>t.classList.toggle('active',i===(tab==='login'?0:1)));
-  $('auth-login').style.display   = tab==='login'   ? '' : 'none';
-  $('auth-cadastro').style.display = tab==='cadastro'? '' : 'none';
-  clearErr('st-auth');
-}
-
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function msgErro(e){ return (e&&e.message)||'Erro inesperado.'; }
 // Jogadores da rodada: lista do snapshot (quem começou a rodada) com dados ao vivo por cima.
@@ -2060,10 +2027,21 @@ auth.onAuthStateChanged(async user=>{
     try{
       ME=user;
       devlog(`user ok: ${user.email} | displayName="${user.displayName}"`, 'auth');
+      let salvo=null;
+      try{ salvo=JSON.parse(localStorage.getItem('_imp_perfil_'+user.uid)); }catch(_){}
+      if(salvo && (!ME_PROFILE || ME_PROFILE._uid !== user.uid)){
+        ME_PROFILE={...salvo,_uid:user.uid};
+        carregarPerfil(user.uid).then(p=>{
+          if(ME?.uid!==user.uid || !ME_PROFILE) return;
+          Object.assign(ME_PROFILE,p); guardarPerfil(user.uid,p);
+          if(document.querySelector('.screen.active')?.id==='s-setup' && document.activeElement?.tagName!=='INPUT') mostrarSetup();
+        }).catch(()=>{});
+      }
       if(!ME_PROFILE || ME_PROFILE._uid !== user.uid){
         devlog('carregando perfil do Firebase…','info');
         ME_PROFILE = await carregarPerfil(user.uid);
         ME_PROFILE._uid = user.uid;
+        guardarPerfil(user.uid,ME_PROFILE);
         devlog(`perfil carregado: nome="${ME_PROFILE.nome}" placarTotal=${ME_PROFILE.placarTotal}`, ME_PROFILE.nome?'ok':'err');
       } else {
         devlog('perfil já em cache, pulando reload','info');
@@ -2098,6 +2076,8 @@ auth.onAuthStateChanged(async user=>{
   }
 });
 
+function guardarPerfil(uid,p){ try{ localStorage.setItem('_imp_perfil_'+uid,JSON.stringify(p)); }catch(_){} }
+
 async function carregarPerfil(uid){
   let prof = null;
   for(let i=0; i<3; i++){
@@ -2125,50 +2105,10 @@ async function carregarPerfil(uid){
   return prof;
 }
 
-async function loginEmail(){
-  const email=$('li-email').value.trim();
-  const senha=$('li-senha').value;
-  if(!email||!senha) return setErr('st-auth','Preencha e-mail e senha.');
-  clearErr('st-auth');
-  try{
-    await auth.signInWithEmailAndPassword(email,senha);
-  }catch(e){
-    setErr('st-auth', traduzirErroAuth(e.code));
-  }
-}
-
-async function cadastrar(){
-  const nome=$('ca-nome').value.trim();
-  const email=$('ca-email').value.trim();
-  const senha=$('ca-senha').value;
-  if(!nome) return setErr('st-auth','Digite um nome.');
-  if(!email) return setErr('st-auth','Digite um e-mail.');
-  if(senha.length<6) return setErr('st-auth','Senha deve ter mínimo 6 caracteres.');
-  clearErr('st-auth');
-  try{
-    const cred=await auth.createUserWithEmailAndPassword(email,senha);
-    await cred.user.updateProfile({displayName:nome});
-    await upd(`users/${cred.user.uid}`,{ nome:nome.slice(0,20), avatarUrl:'', criadoEm:Date.now() });
-  }catch(e){
-    setErr('st-auth', traduzirErroAuth(e.code));
-  }
-}
-
 async function loginGoogle(){
   const provider=new firebase.auth.GoogleAuthProvider();
   try{
     await auth.signInWithPopup(provider);
-  }catch(e){
-    setErr('st-auth', traduzirErroAuth(e.code));
-  }
-}
-
-async function esqueciSenha(){
-  const email=$('li-email').value.trim();
-  if(!email) return setErr('st-auth','Digite seu e-mail acima primeiro.');
-  try{
-    await auth.sendPasswordResetEmail(email);
-    setOk('st-auth','E-mail de recuperação enviado!');
   }catch(e){
     setErr('st-auth', traduzirErroAuth(e.code));
   }
@@ -2516,9 +2456,6 @@ function _bindInputListeners(){
   const bind=(id,ev,fn)=>{ const el=$(id); if(el) el.addEventListener(ev,fn); };
   bind('inp-codigo','keydown',e=>{if(e.key==='Enter')entrarOuCriar();});
   bind('inp-codigo','input',  e=>{e.target.value=e.target.value.toUpperCase();});
-  bind('li-email',  'keydown',e=>{if(e.key==='Enter')loginEmail();});
-  bind('li-senha',  'keydown',e=>{if(e.key==='Enter')loginEmail();});
-  bind('ca-senha',  'keydown',e=>{if(e.key==='Enter')cadastrar();});
 }
 
 async function entrarOuCriar(){
@@ -2788,7 +2725,7 @@ async function toggleModo(chave){
 const CARD_NOMES=['','zombie','lobisomem','vampiro','meta','alien'];
 function cardArt(tier,host){ return 'img/card'+(host?'host':'player')+'_'+(CARD_NOMES[tier]||'zombie')+'.png'; }
 (function(){
-  CARD_NOMES.slice(1).forEach(n=>['host','player'].forEach(t=>{ new Image().src='img/card'+t+'_'+n+'.png'; }));
+  addEventListener('load',()=>{ CARD_NOMES.slice(1).forEach(n=>['host','player'].forEach(t=>{ new Image().src='img/card'+t+'_'+n+'.png'; })); });
   const im=new Image();
   im.onload=()=>{ if(im.naturalWidth&&im.naturalHeight){ const r=document.documentElement; r.style.setProperty('--card-ar',im.naturalWidth/im.naturalHeight); r.classList.add('card-ar'); } };
   im.src=cardArt(1,false);
@@ -3686,7 +3623,7 @@ window.addEventListener('load', async()=>{
 //  TELA DE CONFIGURAÇÕES (bgconfig)
 // ══════════════════════════════════════════════════════
 (function(){
-  ['img/btn_marcar.png','img/box_categoria.png'].forEach(f=>{ new Image().src=f; });
+  addEventListener('load',()=>{ ['img/btn_marcar.png','img/box_categoria.png'].forEach(f=>{ new Image().src=f; }); });
   const cena=document.getElementById('cena-config'), img=document.getElementById('bgconfig');
   if(!cena||!img) return;
   function alt(){ if(cena.clientHeight) cena.style.setProperty('--gh',cena.clientHeight+'px'); }
@@ -3700,7 +3637,7 @@ window.addEventListener('load', async()=>{
 //  TELA DE LOBBY (basepapeisconfig + lista + toggles)
 // ══════════════════════════════════════════════════════
 (function(){
-  ['img/papel_poltergeist_on.png','img/papel_lunatico_on.png','img/frame_foto.png','img/lobby_host.png','img/lobby_player.png'].forEach(f=>{ new Image().src=encodeURI(f); });
+  addEventListener('load',()=>{ ['img/papel_poltergeist_on.png','img/papel_lunatico_on.png','img/frame_foto.png','img/lobby_host.png','img/lobby_player.png'].forEach(f=>{ new Image().src=encodeURI(f); }); });
   const cena=document.getElementById('cena-lobby'), img=document.getElementById('bglobby');
   if(!cena||!img) return;
   function alt(){ if(cena.clientHeight) cena.style.setProperty('--gh',cena.clientHeight+'px'); }
@@ -3714,7 +3651,7 @@ window.addEventListener('load', async()=>{
 //  TELA DE GAMEPLAY (bggameplay + cards)
 // ══════════════════════════════════════════════════════
 (function(){
-  ['img/LightVote_on.png','img/LightVote_off.png','img/luz_voto_on.png','img/luz_voto_off.png','img/bg_gameplay.png','img/bg_player_gameplay.png'].forEach(f=>{ new Image().src=f; });
+  addEventListener('load',()=>{ ['img/LightVote_on.png','img/LightVote_off.png','img/luz_voto_on.png','img/luz_voto_off.png','img/bg_gameplay.png','img/bg_player_gameplay.png'].forEach(f=>{ new Image().src=f; }); });
   const cena=document.getElementById('cena-game'), img=document.getElementById('bggame');
   if(!cena||!img) return;
   function alt(){ if(cena.clientHeight) cena.style.setProperty('--gh',cena.clientHeight+'px'); }
