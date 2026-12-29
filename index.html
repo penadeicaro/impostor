@@ -1163,7 +1163,7 @@ button::-moz-focus-inner{border:0}
 <script>
 // Pré-carrega e decodifica todas as imagens do jogo assim que a página abre
 // (as referências ficam guardadas, então não são descartadas da memória)
-window._imgCache = [
+  window.addEventListener('load', function(){ setTimeout(function(){ window._imgCache = [
     'lobby_config.png',
     'bg_conquistas.png',
     'bg_gameplay.png',
@@ -1197,7 +1197,8 @@ window._imgCache = [
     im.src = 'img/' + n;
     if (im.decode) im.decode().catch(function(){});
     return im;
-  });
+  }); }, 300); });
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 </head>
 <body>
@@ -2548,8 +2549,10 @@ async function criarSala(nome, codCustom){
     fase:'lobby', host:uid, hostNome:nome,
     nomeSala:'Sala de '+nome, criadoEm:Date.now(), rodada:0
   });
-  await set(`salas/${cod}/config`, { poltergeistAtivo: false, lunaticoAtivo: false });
-  await _gravarJogador(cod, uid, nome);
+  await Promise.all([
+    set(`salas/${cod}/config`, { poltergeistAtivo: false, lunaticoAtivo: false }),
+    _gravarJogador(cod, uid, nome)
+  ]);
   SALA=cod;
   localStorage.setItem('_imp_sala', cod);
   try{ localStorage.setItem('_imp_ultima_sala', cod); }catch(_){}
@@ -3597,7 +3600,6 @@ window.addEventListener('load', async()=>{
   const params=new URLSearchParams(location.search);
   const salaParam=params.get('sala');
   if(salaParam) { try{ $('inp-codigo').value=salaParam.toUpperCase(); }catch(_){} }
-  await carregarPalavras();
 
   // Fallback: se o Firebase não responder em 8s, mostra tela de login mesmo assim
   setTimeout(()=>{
