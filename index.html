@@ -802,7 +802,7 @@ input::placeholder{color:var(--muted);}
 #perfil-toast.ok{color:var(--green);border-color:var(--green);}
 #perfil-toast.err{color:var(--red);border-color:var(--red);}
 
-/* ══ Tela de conquistas: img/bg_conquistas.png + img/btn_conquista.png ══ */
+/* ══ Tela de conquistas: img/bg_conquistas.webp + img/btn_conquista.webp ══ */
 #badges-modal{background:#000;padding:0;justify-content:center;align-items:center;}
 #cena-conq{--arn:.5625;--conq-texto:#fff;position:relative;flex:none;isolation:isolate;aspect-ratio:var(--arn);
   width:min(100vw,calc(100vh*var(--arn)));width:min(100vw,calc(100dvh*var(--arn)));}
@@ -816,7 +816,7 @@ input::placeholder{color:var(--muted);}
 .achv-lista{display:flex;flex-direction:column;gap:calc(var(--ch,600px)*.012);}
 .achv{flex:none;display:flex;align-items:center;gap:3%;width:100%;height:calc(var(--ch,600px)*.0562);
   box-sizing:border-box;margin:0;padding:0 5%;border:0;border-radius:0;
-  background:transparent url(img/btn_conquista.png) center/100% 100% no-repeat;
+  background:transparent url(img/btn_conquista.webp) center/100% 100% no-repeat;
   color:var(--conq-texto);font-family:'VT323',monospace;text-align:left;cursor:pointer;
   -webkit-tap-highlight-color:transparent;text-shadow:0 1px 2px rgba(0,0,0,.8);}
 .achv:hover{filter:brightness(1.15);}
@@ -832,7 +832,7 @@ input::placeholder{color:var(--muted);}
 #conq-fechar{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:3;background:#000;color:#fff;
   border:2px solid var(--border-c);padding:2px 10px;font-family:'VT323',monospace;font-size:1.4rem;cursor:pointer;}
 
-/* ══ Tela de configurações: img/lobby_config.png ══ */
+/* ══ Tela de configurações: img/lobby_config.webp ══ */
 #config-overlay{position:fixed;inset:0;z-index:var(--z-modal);background:#000;align-items:center;justify-content:center;overflow:hidden;}
 #cena-config{--arn:.5625;position:relative;flex:none;isolation:isolate;aspect-ratio:var(--arn);container-type:inline-size;
   width:min(100vw,calc(100vh*var(--arn)));width:min(100vw,calc(100dvh*var(--arn)));font-family:'VT323',monospace;color:#fff;}
@@ -866,7 +866,7 @@ input::placeholder{color:var(--muted);}
 #cfg-fechar{position:absolute;left:13.86%;top:86.13%;width:72.41%;height:8.38%;z-index:2;margin:0;padding:0;border:0;background:transparent;color:#fff;
   font-family:var(--font-titulo);font-size:calc(var(--gh,600px)*.04);cursor:pointer;text-shadow:0 2px 3px rgba(0,0,0,.8);-webkit-tap-highlight-color:transparent;}
 
-/* ══ Tela de lobby: img/lobby_player.png + lista + toggles de papéis ══ */
+/* ══ Tela de lobby: img/lobby_player.webp + lista + toggles de papéis ══ */
 #s-lobby.active{position:fixed;inset:0;z-index:5;background:#000;align-items:center;justify-content:center;overflow:hidden;gap:0;}
 #cena-lobby{--arn:.5625;position:relative;flex:none;isolation:isolate;aspect-ratio:var(--arn);container-type:inline-size;
   width:min(100vw,calc(100vh*var(--arn)));width:min(100vw,calc(100dvh*var(--arn)));}
@@ -884,7 +884,7 @@ input::placeholder{color:var(--muted);}
 /* título de tela (serve para todas as telas) */
 .tela-titulo{position:absolute;margin:0;z-index:2;left:33.44%;top:19.61%;width:33.35%;height:2.97%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   font-family:var(--font-titulo);color:#fff;font-size:calc(var(--gh,600px)*.026);line-height:calc(var(--gh,600px)*.0297);pointer-events:none;}
-/* visão do host: img/lobby_host.png, sem toggles (ficam em Configurações) */
+/* visão do host: img/lobby_host.webp, sem toggles (ficam em Configurações) */
 #cena-lobby.host #lb-lista{left:18.62%;top:21.69%;width:62.81%;height:57.27%;}
 #cena-lobby.host .lb-tog{display:none;}
 #cena-lobby.host #btn-sair-l{left:19.18%;top:84.33%;width:18.44%;height:6.77%;}
@@ -1035,7 +1035,7 @@ input::placeholder{color:var(--muted);}
 #pf-t-perfil,#pf-t-rank,#pf-t-sala{font-size:calc(var(--gh,600px)*.024)}
 /* card acompanha a proporção da arte (cardplayer_/cardhost_) */
 html.card-ar .gcard{height:auto;aspect-ratio:var(--card-ar);container-type:inline-size;--cardh:calc(100cqw / var(--card-ar))}
-/* gameplay: layout do host (gameplay_host.png) e do jogador (reveal_player.png) */
+/* gameplay: layout do host (gameplay_host.webp) e do jogador (reveal_player.webp) */
 #cena-game #q-nome,#cena-game #q-timer{left:33.39%;top:19.64%;width:33.11%;height:2.89%;line-height:calc(var(--gh,600px)*.0289)}
 #cena-game #q-nome{font-size:calc(var(--gh,600px)*.021);color:var(--accent)}
 #cena-game:has(#q-timer[style*="display: block"]) #q-nome{display:none}
@@ -1078,8 +1078,8 @@ html.card-ar .gcard{height:auto;aspect-ratio:var(--card-ar);container-type:inlin
 #lb-lun{left:37.89%;top:84.32%;width:13.89%;height:7.44%}
 #lb-polt{left:61.5%;top:84.32%;width:13.89%;height:7.44%}
 /* slider com LightVote_on/off */
-#cfg-slider .px,#cfg-slider .px.on{background:url(img/LightVote_off.png) center/contain no-repeat;box-shadow:none;image-rendering:pixelated}
-#cfg-slider .px.on{background-image:url(img/LightVote_on.png)}
+#cfg-slider .px,#cfg-slider .px.on{background:url(img/LightVote_off.webp) center/contain no-repeat;box-shadow:none;image-rendering:pixelated}
+#cfg-slider .px.on{background-image:url(img/LightVote_on.webp)}
 /* papéis maiores: imagem inteira (contain) numa área mais alta, centrada onde estava */
 #cfg-lun{left:18.78%;top:26.93%;width:29.65%;height:12%}
 #cfg-polt{left:50.57%;top:26.93%;width:29.65%;height:12%}
@@ -1129,7 +1129,7 @@ button::-moz-focus-inner{border:0}
 #lb-lista,#cena-lobby.host #lb-lista,#q-votacao-card,#cena-game.normal #q-votacao-card,#cena-res #res-lista{left:18.37%;top:21.6%;width:62.76%;height:57.71%}
 #lobby-players,#cena-game .vote-grid,#cena-game.normal .vote-grid{width:99.5%;margin-left:.25%;gap:calc(var(--gh,600px)*.004);padding:calc(var(--gh,600px)*.025) 0 0}
 #cena-game.normal #btn-sair-q{left:36.33%;top:84.8%;width:27.52%;height:6.94%}
-/* votação (bg_gameplay.png): corte da lista e campo da palavra */
+/* votação (bg_gameplay.webp): corte da lista e campo da palavra */
 #q-votacao-card,#cena-game.normal #q-votacao-card{height:43.48%}
 #q-word-box,#cena-game.normal #q-word-box{left:18.37%;top:68.12%;width:62.76%;height:11.14%}
 #q-word-box #q-word-cat,#cena-game.normal #q-word-box #q-word-cat{left:0;top:8%;width:100%;height:20%;line-height:calc(var(--gh,600px)*.0223)}
@@ -1167,33 +1167,33 @@ button::-moz-focus-inner{border:0}
 // Pré-carrega e decodifica todas as imagens do jogo assim que a página abre
 // (as referências ficam guardadas, então não são descartadas da memória)
   window.addEventListener('load', function(){ setTimeout(function(){ window._imgCache = [
-    'lobby_config.png',
-    'bg_conquistas.png',
-    'bg_gameplay.png',
-    'bg_player_gameplay.png',
-    'lobby_player.png',
-    'lobby_host.png',
-    'pf_zombie.png',
-    'reveal_host.png',
-    'reveal_player.png',
+    'lobby_config.webp',
+    'bg_conquistas.webp',
+    'bg_gameplay.webp',
+    'bg_player_gameplay.webp',
+    'lobby_player.webp',
+    'lobby_host.webp',
+    'pf_zombie.webp',
+    'reveal_host.webp',
+    'reveal_player.webp',
     'box_categoria.png',
-    'btn_conquista.png',
+    'btn_conquista.webp',
     'btn_marcar.png',
-    'cardplayer_zombie.png',
-    'cardhost_zombie.png',
+    'cardplayer_zombie.webp',
+    'cardhost_zombie.webp',
     'frame_foto.png',
-    'pfp_frame.png',
+    'pfp_frame.webp',
     'frame_result.png',
     'frame_voto.png',
     'icon_editar.png',
     'luz_voto_off.png',
     'luz_voto_on.png',
-    'overlay_cena.png',
+    'overlay_cena.webp',
     'overlay_perfil.png',
-    'papel_lunatico_off.png',
-    'papel_lunatico_on.png',
-    'papel_poltergeist_off.png',
-    'papel_poltergeist_on.png'
+    'papel_lunatico_off.webp',
+    'papel_lunatico_on.webp',
+    'papel_poltergeist_off.webp',
+    'papel_poltergeist_on.webp'
   ].map(function(n){
     var im = new Image();
     im.decoding = 'async';
@@ -1246,9 +1246,9 @@ button::-moz-focus-inner{border:0}
 <!-- ══ CONQUISTAS (achievementsbg + achievementbutton) ══ -->
 <div id="badges-modal" class="modal-overlay" onclick="cliqueConquistas(event)">
   <div id="cena-conq">
-    <img id="bgconq" loading="lazy" src="img/bg_conquistas.png" alt="Conquistas" draggable="false">
+    <img id="bgconq" loading="lazy" src="img/bg_conquistas.webp" alt="Conquistas" draggable="false">
     <div id="achievementdiv"><div id="setup-badge-grid" class="achv-lista"></div></div>
-    <img id="overlayconq" loading="lazy" src="img/overlay_cena.png" alt="" draggable="false">
+    <img id="overlayconq" loading="lazy" src="img/overlay_cena.webp" alt="" draggable="false">
     <div id="cq-titulo" class="tela-titulo">Conquistas</div>
     <span id="badges-modal-counter" hidden></span><i id="badges-modal-progress" hidden></i>
   </div>
@@ -1257,12 +1257,12 @@ button::-moz-focus-inner{border:0}
 
 <div id="config-overlay" style="display:none">
   <div id="cena-config">
-    <img id="bgconfig" loading="lazy" src="img/lobby_config.png" alt="" draggable="false">
+    <img id="bgconfig" loading="lazy" src="img/lobby_config.webp" alt="" draggable="false">
     <div id="cfg-title" class="cfg-t">Configurações</div>
     <button type="button" id="cfg-polt-box" class="cfg-box" onclick="toggleModo('poltergeistAtivo')" aria-pressed="false" aria-label="Ativar Poltergeist"></button>
-    <img id="cfg-polt" loading="lazy" class="lb-tog" src="img/papel_poltergeist_on.png" data-on="img/papel_poltergeist_on.png" data-off="img/papel_poltergeist_off.png" alt="Poltergeist" draggable="false">
+    <img id="cfg-polt" loading="lazy" class="lb-tog" src="img/papel_poltergeist_on.webp" data-on="img/papel_poltergeist_on.webp" data-off="img/papel_poltergeist_off.webp" alt="Poltergeist" draggable="false">
     <button type="button" id="cfg-lun-box" class="cfg-box" onclick="toggleModo('lunaticoAtivo')" aria-pressed="false" aria-label="Ativar Lunático"></button>
-    <img id="cfg-lun" loading="lazy" class="lb-tog" src="img/papel_lunatico_on.png" data-on="img/papel_lunatico_on.png" data-off="img/papel_lunatico_off.png" alt="Lunático" draggable="false">
+    <img id="cfg-lun" loading="lazy" class="lb-tog" src="img/papel_lunatico_on.webp" data-on="img/papel_lunatico_on.webp" data-off="img/papel_lunatico_off.webp" alt="Lunático" draggable="false">
     <div id="cfg-crono" class="cfg-t"><b>Cronômetro</b><small> · revela ao zerar</small></div>
     <div id="timer-value-label" class="cfg-t">Desativado</div>
     <div id="cfg-slider"></div>
@@ -1294,7 +1294,7 @@ button::-moz-focus-inner{border:0}
   <!-- ══ PERFIL / SETUP (imagem de fundo + hotspots) ══ -->
   <div id="s-setup" class="screen">
     <div id="cena-perfil">
-      <img id="bgperfil" src="img/pf_zombie.png" alt="Perfil" draggable="false">
+      <img id="bgperfil" src="img/pf_zombie.webp" alt="Perfil" draggable="false">
       <div id="pf-t-perfil" class="tela-titulo">Perfil</div>
       <div id="pf-t-rank" class="tela-titulo">Seu rank</div>
       <div id="pf-t-sala" class="tela-titulo">Sala</div>
@@ -1303,7 +1303,7 @@ button::-moz-focus-inner{border:0}
       <input id="inp-displayname" class="hs" type="text" placeholder="Como te chamam?" maxlength="20" autocomplete="off">
       <button id="hs-salvar" class="hs" onclick="salvarNome()" aria-label="Salvar nome"></button>
       <img id="setup-avatar" class="hs" src="" alt="Foto de perfil" onclick="$('inp-avatar').click()">
-      <img id="pfp-frame" class="hs" src="img/pfp_frame.png" alt="" draggable="false">
+      <img id="pfp-frame" class="hs" src="img/pfp_frame.webp" alt="" draggable="false">
       <button id="hs-editarfoto" class="hs" onclick="$('inp-avatar').click()" aria-label="Trocar foto"><img src="img/icon_editar.png" alt=""></button>
       <div id="setup-nome-display" class="hs hs-txt">—</div>
       <div id="setup-email-display" class="hs hs-txt hs-sub">—</div>
@@ -1362,8 +1362,8 @@ button::-moz-focus-inner{border:0}
   <!-- ══ LOBBY ══ -->
   <div id="s-lobby" class="screen">
     <div id="cena-lobby">
-      <img id="bglobby" loading="lazy" src="img/lobby_player.png" alt="" draggable="false">
-      <img loading="lazy" class="ov-cena" src="img/overlay_cena.png" alt="" draggable="false">
+      <img id="bglobby" loading="lazy" src="img/lobby_player.webp" alt="" draggable="false">
+      <img loading="lazy" class="ov-cena" src="img/overlay_cena.webp" alt="" draggable="false">
       <!-- provisório: código da sala (definir posição final) -->
       <!-- provisório: código da sala (definir posição final) -->
       <div id="lb-top"><span class="lb-code" id="lobby-code">—</span></div>
@@ -1373,16 +1373,16 @@ button::-moz-focus-inner{border:0}
       <div id="lb-lista"><div id="lobby-players"></div></div>
       <div class="status err" id="st-lobby"></div>
       <button id="btn-sair-l" class="gbtn" onclick="sairDaSala()" aria-label="Sair da sala"></button>
-      <img id="lb-polt" loading="lazy" class="lb-tog" src="img/papel_poltergeist_on.png" data-on="img/papel_poltergeist_on.png" data-off="img/papel_poltergeist_off.png" alt="Poltergeist" draggable="false" onclick="toggleModo('poltergeistAtivo')">
-      <img id="lb-lun" loading="lazy" class="lb-tog" src="img/papel_lunatico_on.png" data-on="img/papel_lunatico_on.png" data-off="img/papel_lunatico_off.png" alt="Lunático" draggable="false" onclick="toggleModo('lunaticoAtivo')">
+      <img id="lb-polt" loading="lazy" class="lb-tog" src="img/papel_poltergeist_on.webp" data-on="img/papel_poltergeist_on.webp" data-off="img/papel_poltergeist_off.webp" alt="Poltergeist" draggable="false" onclick="toggleModo('poltergeistAtivo')">
+      <img id="lb-lun" loading="lazy" class="lb-tog" src="img/papel_lunatico_on.webp" data-on="img/papel_lunatico_on.webp" data-off="img/papel_lunatico_off.webp" alt="Lunático" draggable="false" onclick="toggleModo('lunaticoAtivo')">
     </div>
   </div>
 
   <!-- ══ QUESTIONING ══ -->
   <div id="s-questioning" class="screen">
     <div id="cena-game">
-      <img id="bggame" loading="lazy" src="img/bg_gameplay.png" alt="" draggable="false">
-      <img id="overlaygame" loading="lazy" src="img/overlay_cena.png" alt="" draggable="false">
+      <img id="bggame" loading="lazy" src="img/bg_gameplay.webp" alt="" draggable="false">
+      <img id="overlaygame" loading="lazy" src="img/overlay_cena.webp" alt="" draggable="false">
       <div id="q-timer" class="q-timer" style="display:none"></div>
       <div id="q-nome" class="tela-titulo"></div>
       <div id="q-votacao-card"><div class="vote-grid" id="q-vote-grid"></div></div>
@@ -1403,8 +1403,8 @@ button::-moz-focus-inner{border:0}
   <!-- ══ RESULTADO (imagem de fundo + hotspots) ══ -->
   <div id="s-resultado" class="screen">
     <div id="cena-res">
-      <img id="bgres" loading="lazy" src="img/reveal_player.png" alt="" draggable="false">
-      <img loading="lazy" class="ov-cena" src="img/overlay_cena.png" alt="" draggable="false">
+      <img id="bgres" loading="lazy" src="img/reveal_player.webp" alt="" draggable="false">
+      <img loading="lazy" class="ov-cena" src="img/overlay_cena.webp" alt="" draggable="false">
       <!-- provisório: posição do título com a palavra (ajuste no editor) -->
       <div id="res-titulo" class="hs"></div>
       <div id="res-lista" class="hs" role="list" aria-label="Jogadores" tabindex="0"></div>
@@ -1854,10 +1854,10 @@ function avatarTierStyle(pts){
 
 // Rank na tela de perfil (textos + barra por baixo da arte)
 const PERFIL_BG=['','zombie','lobisomem','vampire','meta','alien'];
-addEventListener('load',()=>{ ['zombie','lobisomem','vampire','meta','alien'].forEach(n=>{ new Image().src='img/pf_'+n+'.png'; }); });
+addEventListener('load',()=>{ ['zombie','lobisomem','vampire','meta','alien'].forEach(n=>{ new Image().src='img/pf_'+n+'.webp'; }); });
 function renderRankPerfil(pts){
   const s=getPrestigeStyle(pts||0), c=s.color;
-  const bg=$('bgperfil'), src='img/pf_'+PERFIL_BG[s.tier]+'.png';
+  const bg=$('bgperfil'), src='img/pf_'+PERFIL_BG[s.tier]+'.webp';
   if(bg && !bg.src.endsWith(src)) bg.src=src;
   const prox=s.isMax?'':(PRESTIGE_TIERS[s.tier]?.title||'');
   const set=(id,t)=>{ const e=$(id); if(e) e.textContent=t; };
@@ -2723,9 +2723,9 @@ async function toggleModo(chave){
 
 // ── arte do card por rank e por host (cardplayer_* / cardhost_*) ──
 const CARD_NOMES=['','zombie','lobisomem','vampiro','meta','alien'];
-function cardArt(tier,host){ return 'img/card'+(host?'host':'player')+'_'+(CARD_NOMES[tier]||'zombie')+'.png'; }
+function cardArt(tier,host){ return 'img/card'+(host?'host':'player')+'_'+(CARD_NOMES[tier]||'zombie')+'.webp'; }
 (function(){
-  addEventListener('load',()=>{ CARD_NOMES.slice(1).forEach(n=>['host','player'].forEach(t=>{ new Image().src='img/card'+t+'_'+n+'.png'; })); });
+  addEventListener('load',()=>{ CARD_NOMES.slice(1).forEach(n=>['host','player'].forEach(t=>{ new Image().src='img/card'+t+'_'+n+'.webp'; })); });
   const im=new Image();
   im.onload=()=>{ if(im.naturalWidth&&im.naturalHeight){ const r=document.documentElement; r.style.setProperty('--card-ar',im.naturalWidth/im.naturalHeight); r.classList.add('card-ar'); } };
   im.src=cardArt(1,false);
@@ -2760,7 +2760,7 @@ function renderLobby(){
     const offlineTxt=j.online===false?' <small>(offline)</small>':'';
     row.innerHTML=`
       <img class="gcard-bg" src="${cardArt(rankStyle.tier,souHostL&&j.id!==ME.uid)}" alt="">
-      <div class="gfoto"><img ${fotoAttr(j.avatarUrl,j.nome)} alt=""></div><img class="gpfpframe" src="img/pfp_frame.png" alt="">
+      <div class="gfoto"><img ${fotoAttr(j.avatarUrl,j.nome)} alt=""></div><img class="gpfpframe" src="img/pfp_frame.webp" alt="">
       <div class="gnome"><span class="gn-txt">${nomeHTML(nome,pts)}${hostCrown}${offlineTxt}</span></div>${badgeEmoji}
       <div class="grank" style="color:${rankStyle.color}"><span class="rank-titulo">${rankStyle.title}</span> · ${pts}pt</div>
       ${acoes}`;
@@ -2801,7 +2801,7 @@ function renderLobby(){
   // toggles de papéis (imagem): ligado = cor, desligado = fade
   const ehHost=_info.host===ME.uid;
   $('cena-lobby').classList.toggle('host',ehHost);
-  const bgL=ehHost?'img/lobby_host.png':'img/lobby_player.png';
+  const bgL=ehHost?'img/lobby_host.webp':'img/lobby_player.webp';
   if($('bglobby').getAttribute('src')!==bgL) $('bglobby').setAttribute('src',bgL);
   setTog($('lb-polt'), !!_config.poltergeistAtivo, ehHost&&!bloqueado);
   setTog($('lb-lun'),  !!_config.lunaticoAtivo,    ehHost&&!bloqueado);
@@ -2895,7 +2895,7 @@ function renderQuestioning(){
   $('btn-cancelar-q').style.display=isHost?'':'none';
   $('btn-reiniciar-q').style.display=isHost?'':'none';
   $('cena-game').classList.toggle('normal',!isHost);
-  const bgSrc=isHost?'img/bg_gameplay.png':'img/bg_player_gameplay.png';
+  const bgSrc=isHost?'img/bg_gameplay.webp':'img/bg_player_gameplay.webp';
   $('q-nome').textContent=tituloSala(SALA)+(_info?.nomeSala?' · '+_info.nomeSala:'');
   if($('bggame').getAttribute('src')!==bgSrc) $('bggame').setAttribute('src',bgSrc);
 
@@ -2985,7 +2985,7 @@ function renderVoteGrid(gridId){
     const offlineTxt=j.online===false?' <small>(offline)</small>':'';
     row.innerHTML=`
       <img class="gcard-bg" src="${cardArt(rankStyle.tier,false)}" alt="">
-      <div class="gfoto"><img ${fotoAttr(j.avatarUrl,j.nome)} alt=""></div><img class="gpfpframe" src="img/pfp_frame.png" alt="">
+      <div class="gfoto"><img ${fotoAttr(j.avatarUrl,j.nome)} alt=""></div><img class="gpfpframe" src="img/pfp_frame.webp" alt="">
       <div class="gnome"><span class="gn-txt">${nomeHTML(nome,pts)}${offlineTxt}</span></div>
       <div class="grank" style="color:${rankStyle.color}"><span class="rank-titulo">${rankStyle.title}</span> · ${pts}pt</div>
       ${j.badgeExibido?`<span class="chip-badge-emoji" style="pointer-events:none">${j.badgeExibido}</span>`:''}
@@ -3062,7 +3062,7 @@ function renderResultado(){
     const rank=getPrestigeStyle(Number(j.placarTotal)||0); // rank = pontos totais, como no lobby
     return `<div class="gcard res-card papel-${papel}${j.id===ME.uid?' is-me':''}" role="listitem">
       <img class="gcard-bg" src="${cardArt(rank.tier,false)}" alt="">
-      <div class="gfoto"><img ${fotoAttr(j.avatarUrl,j.nome)} alt=""></div><img class="gpfpframe" src="img/pfp_frame.png" alt="">
+      <div class="gfoto"><img ${fotoAttr(j.avatarUrl,j.nome)} alt=""></div><img class="gpfpframe" src="img/pfp_frame.webp" alt="">
       <div class="gnome"><span class="gn-txt">${esc(j.nome||'(sem nome)')}</span><span class="res-pts ${cls}">${pts>0?'+':''}${pts}pt</span></div>
       <div class="grank"><span class="papel">${PAPEL[papel]}</span> · <span style="color:${rank.color}">${Number(j.placar)||0}pt</span></div>
       ${j.badgeExibido?`<span class="chip-badge-emoji" style="pointer-events:none">${j.badgeExibido}</span>`:''}
@@ -3071,7 +3071,7 @@ function renderResultado(){
   if(lista._html!==html){ lista._html=html; lista.innerHTML=html; } // preserva a rolagem
 
   $('btn-nova').style.display=ME.uid===_info.host?'':'none';
-  { const bgR=ME.uid===_info.host?'img/reveal_host.png':'img/reveal_player.png', b=$('bgres');
+  { const bgR=ME.uid===_info.host?'img/reveal_host.webp':'img/reveal_player.webp', b=$('bgres');
     $('cena-res').classList.toggle('host',ME.uid===_info.host);
     if(b && b.getAttribute('src')!==bgR) b.setAttribute('src',bgR); }
 
@@ -3637,7 +3637,7 @@ window.addEventListener('load', async()=>{
 //  TELA DE LOBBY (basepapeisconfig + lista + toggles)
 // ══════════════════════════════════════════════════════
 (function(){
-  addEventListener('load',()=>{ ['img/papel_poltergeist_on.png','img/papel_lunatico_on.png','img/frame_foto.png','img/lobby_host.png','img/lobby_player.png'].forEach(f=>{ new Image().src=encodeURI(f); }); });
+  addEventListener('load',()=>{ ['img/papel_poltergeist_on.webp','img/papel_lunatico_on.webp','img/frame_foto.png','img/lobby_host.webp','img/lobby_player.webp'].forEach(f=>{ new Image().src=encodeURI(f); }); });
   const cena=document.getElementById('cena-lobby'), img=document.getElementById('bglobby');
   if(!cena||!img) return;
   function alt(){ if(cena.clientHeight) cena.style.setProperty('--gh',cena.clientHeight+'px'); }
@@ -3651,7 +3651,7 @@ window.addEventListener('load', async()=>{
 //  TELA DE GAMEPLAY (bggameplay + cards)
 // ══════════════════════════════════════════════════════
 (function(){
-  addEventListener('load',()=>{ ['img/LightVote_on.png','img/LightVote_off.png','img/luz_voto_on.png','img/luz_voto_off.png','img/bg_gameplay.png','img/bg_player_gameplay.png'].forEach(f=>{ new Image().src=f; }); });
+  addEventListener('load',()=>{ ['img/LightVote_on.webp','img/LightVote_off.webp','img/luz_voto_on.png','img/luz_voto_off.png','img/bg_gameplay.webp','img/bg_player_gameplay.webp'].forEach(f=>{ new Image().src=f; }); });
   const cena=document.getElementById('cena-game'), img=document.getElementById('bggame');
   if(!cena||!img) return;
   function alt(){ if(cena.clientHeight) cena.style.setProperty('--gh',cena.clientHeight+'px'); }
