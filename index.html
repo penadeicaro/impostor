@@ -1947,9 +1947,10 @@ function porFoto(img,url,nome){
 // ══════════════════════════════════════════════════════
 //  FIREBASE HELPERS
 // ══════════════════════════════════════════════════════
-const get  = path => db.ref(path).get().then(s=>s.val());
-const set  = (path,val) => db.ref(path).set(val);
-const upd  = (path,val) => db.ref(path).update(val);
+const onde = (op,path,val) => e => { throw new Error(`${e.message} [${op} ${path}] ${val!==undefined?JSON.stringify(val):''}`); };
+const get  = path => db.ref(path).get().then(s=>s.val()).catch(onde('get',path));
+const set  = (path,val) => db.ref(path).set(val).catch(onde('set',path,val));
+const upd  = (path,val) => db.ref(path).update(val).catch(onde('upd',path,val));
 const del  = path => db.ref(path).remove();
 
 function listen(key, path, cb){
