@@ -1162,6 +1162,15 @@ button::-moz-focus-inner{border:0}
 #cena-res .hs:not(#res-lista){z-index:3}
 /* botão aguardando o servidor: só acende, sem mudar posição */
 .gbtn.esperando,#cena-lobby .gbtn.esperando,#cena-game .gbtn.esperando,#cena-res .gbtn.esperando{background-color:rgba(255,255,255,.22);pointer-events:none}
+/* ── Fontes brancas (exceto texto sobre botões claros e devlog) ── */
+:root{--text:#fff;--sub:#fff;}
+body *:not(.btn-primary,.btn-primary *,.btn-google,.btn-google *,#devlog-panel,#devlog-panel *,#devlog-bar,#devlog-bar *){color:#fff!important;}
+input::placeholder{color:rgba(255,255,255,.65)!important;}
+/* ── Palavra secreta: maior, com quebra entre palavras ── */
+#q-word-box #q-word-el,#cena-game.normal #q-word-box #q-word-el{top:28%;height:70%;display:flex;align-items:center;justify-content:center;
+  white-space:normal;line-height:1!important;font-size:calc(var(--gh,600px)*.055)!important;text-shadow:0 1px 3px rgba(0,0,0,.9);}
+#q-word-box #q-word-el.com-sub,#cena-game.normal #q-word-box #q-word-el.com-sub{height:46%;}
+#q-word-el>span{max-width:100%;text-align:center;overflow-wrap:normal;word-break:keep-all;}
 </style>
 <script>
 // Pré-carrega e decodifica todas as imagens do jogo assim que a página abre
@@ -2906,13 +2915,18 @@ function renderQuestioning(){
 }
 
 function fitWordFont(el, text){
-  // maior fonte que cabe na largura do campo (altura do campo como teto)
-  const box=el.parentElement;
-  let fs=Math.floor(el.clientHeight*0.9);
-  el.style.setProperty('font-size',fs+'px','important');
-  while(el.scrollWidth>el.clientWidth && fs>8){
-    fs--; el.style.setProperty('font-size',fs+'px','important');
-  }
+  // 1 linha se couber em tamanho grande; senão quebra entre palavras
+  const span=document.createElement('span');
+  span.textContent=text; el.textContent=''; el.appendChild(span);
+  const max=Math.floor(el.clientHeight*0.9);
+  const cabe=fs=>{ el.style.setProperty('font-size',fs+'px','important');
+    return span.scrollWidth<=el.clientWidth && span.offsetHeight<=el.clientHeight; };
+  span.style.whiteSpace='nowrap';
+  let fs=max;
+  while(fs>max*0.6 && !cabe(fs)) fs--;
+  if(cabe(fs)) return;
+  span.style.whiteSpace='normal';
+  for(fs=max; fs>8 && !cabe(fs);) fs--;
 }
 
 function mostrarWordQ(){
@@ -2929,9 +2943,9 @@ function mostrarWordQ(){
     texto=myWord; // normal ou lunático — lunático não sabe que é lunático
   }
   el.className='word-revealed';
-  el.textContent=texto;
-  fitWordFont(el, texto);
+  el.classList.toggle('com-sub',!!subTexto);
   if(subEl){ subEl.textContent=subTexto; subEl.style.color=subCor; subEl.style.display=subTexto?'':'none'; }
+  fitWordFont(el, texto);
   qWordShown=true;
 }
 
